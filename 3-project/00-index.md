@@ -5,11 +5,11 @@ These documents capture project state so that any session (human or AI) can spin
 | File | Covers |
 |------|--------|
 | `00-index.md` | This index and update protocol |
-| `01-project-overview.md` | Project vision, origin story, scholarly landscape, research advantages |
-| `03-architecture.md` | Repo structure, build pipeline, scripts, web app, deployment |
-| `04-editorial-workflow.md` | How text gets from raw SBLGNT to finished reading edition |
+| `01-overview.md` | Project vision, origin story, scholarly landscape, research advantages |
+| `../4-process/03-architecture.md` | Repo structure, build pipeline, scripts, web app, deployment |
+| `02-text-editorial.md` | How text gets from raw SBLGNT to finished reading edition (headed "04 — Editorial Workflow") |
 | `../private/01-method/colometry-canon.md` | Greek colometric methodology, R-rules, structural justifications (authoritative) |
-| `../atu-method/docs/` | Universal-layer framework (`apparatus.md`, `architecture.md`, `framework.md`, `glossary.md`, `change-protocol.md`); consumed by this repo |
+| `../../atu-method/00-start-here.md` | Universal-layer framework — `atu-method/1-method/framework.md`, `atu-method/1-method/glossary.md`, `atu-method/3-implementation/architecture.md`, `atu-method/3-implementation/apparatus.md` (change-protocol is now framework §7); consumed by this repo. *Repointed 2026-11-30 from the retired atu-method docs/ folder.* |
 
 ---
 

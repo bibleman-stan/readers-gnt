@@ -35,7 +35,7 @@ transcript** (`JSONL: <workspace>`).
 ## A gate that was blind
 
 **The pre-commit gate matched nothing from 2026-05-24 to 2026-11-30.** Its corpus
-triggers pointed at `data/text-files/v4/`, which was relabelled `v1.5/` in
+triggers pointed at data/text-files/v4/ (no longer exists), which was relabelled to `data/text-files/v1.5/` in
 `b3e2547c`; 11 corpus commits went through ungated. Repointed under atu-method
 m17 (`3d73a245`). The next corpus commit is the first in six months to run the
 validators — if it blocks, the baseline question comes first; **never
