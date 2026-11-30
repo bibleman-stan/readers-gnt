@@ -12,6 +12,14 @@ already-completed retractions; no new claims asserted).
 
 ---
 
+## 2026-11-30 — DISCIPLINE PROMOTED — rhetorical-figure smuggling
+
+**Rule:** *no rhetorical or prosodic cue may LICENSE a break; such cues may only ACTIVATE a break that grammar already licenses* (atu-method decision **m27**, ratified by Stan in the form his decision **m14 (b)** implies). This log contributed the third strike — 2026-04-25, the three §3.7 Bonded-Beats subsections; the other two are in `readers-bofm`'s log (breath-tests 2026-04-19, stab-commata 2026-04-23), where the full promotion block is. The discipline itself lives in atu-method `memories/feedback_three_anti_default_factors.md` (Factor A) and `memories/feedback_rule_proposal_gates.md` (Gate A).
+
+Note for this log: the 2026-04-20 "Breath as a 4th criterion" retraction below is logged under a *different* sub-pattern (surface-evidence-overweight) — its finding, *"zero cases where breath was the SOLE deciding factor"*, is consistent with the promoted rule: breath never licenses alone.
+
+---
+
 ## Retractions
 
 ### 2026-04-20 — Breath as a 4th criterion
