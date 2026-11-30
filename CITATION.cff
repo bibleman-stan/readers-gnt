@@ -4,7 +4,6 @@ type: software
 title: "GNT Reader: A Colometric Reading Edition of the Greek New Testament"
 authors:
   - name: "Stan the Bible Man"
-    email: "thebibleman77@gmail.com"
 date-released: "2026-05-10"
 repository-code: "https://github.com/bibleman-stan/readers-gnt"
 url: "https://gnt-reader.com"
@@ -33,7 +32,6 @@ references:
     title: "ATU Method: Computational Colometry for Canonical Texts"
     authors:
       - name: "Stan the Bible Man"
-        email: "thebibleman77@gmail.com"
     repository-code: "https://github.com/bibleman-stan/atu-method"
     notes: "Methodology and apparatus used to produce this edition."
   - type: data
