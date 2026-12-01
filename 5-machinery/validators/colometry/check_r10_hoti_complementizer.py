@@ -44,6 +44,7 @@ from validators.common import (
     load_morphgnt_book_with_lemma,
     strip_punctuation,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R10"
 ERROR_CLASS = "DEVIATION"

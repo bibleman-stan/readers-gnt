@@ -4,6 +4,8 @@
 over-merge review before deploy."""
 from collections import Counter
 import macula_hoti as mh
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BOOKS = [f"{i:02d}" for i in range(1, 28)]
 fired = []

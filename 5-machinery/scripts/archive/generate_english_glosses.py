@@ -13,6 +13,7 @@ import re
 import os
 import sys
 import unicodedata
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = r"C:\Users\bibleman\repos\readers-gnt"
 V4_DIR = os.path.join(BASE, "data", "text-files", "v4-editorial")

@@ -36,6 +36,7 @@ from validators.common import (
     parse_chapter_file,
     strip_punctuation,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R3"
 ERROR_CLASS = "MALFORMED"

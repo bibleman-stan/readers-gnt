@@ -15,6 +15,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 V4_DIR = os.path.join(BASE, "data", "text-files", "v4", "grk")

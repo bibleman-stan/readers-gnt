@@ -19,6 +19,7 @@ scan has drifted since last run.
 import os
 import sys
 import argparse
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 def _find_repo_root():

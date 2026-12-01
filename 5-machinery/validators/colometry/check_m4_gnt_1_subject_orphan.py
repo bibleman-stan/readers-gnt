@@ -48,6 +48,7 @@ from validators.common import (
     strip_punctuation,
     is_finite_verb,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "M4-GNT-1"
 ERROR_CLASS = "DEVIATION"  # Layer 3 editorial rule

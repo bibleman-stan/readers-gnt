@@ -23,6 +23,7 @@ from validators.common import (
     strip_punctuation,
     get_rule_attr,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R2"
 ERROR_CLASS = "MALFORMED"

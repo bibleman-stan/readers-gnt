@@ -7,6 +7,7 @@ each candidate's line1 + line2 into a single line in v4/grk, and
 writes the files back. Dry-run by default; --apply writes changes.
 """
 import os, sys, json, re
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def _find_repo_root():
     """Repo root by MARKER, not by counting parents.

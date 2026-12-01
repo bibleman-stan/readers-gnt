@@ -21,6 +21,7 @@ import sys
 import argparse
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # ---------- configuration ----------
 

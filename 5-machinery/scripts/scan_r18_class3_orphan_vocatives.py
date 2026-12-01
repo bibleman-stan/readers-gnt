@@ -26,6 +26,7 @@ import os
 import sys
 import re
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "5-machinery/validators", "_shared"))
 import morphgnt_lookup as M

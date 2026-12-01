@@ -19,6 +19,7 @@ Usage: PYTHONIOENCODING=utf-8 py -3 5-machinery/scripts/sweep_r19_correct_acc.py
 """
 import os, re, sys
 from collections import defaultdict
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def _find_repo_root():
     """Repo root by MARKER, not by counting parents.

@@ -7,6 +7,7 @@ from __future__ import annotations
 import os, sys, glob
 from xml.etree import ElementTree as ET
 from typing import Optional, Iterable
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 LOWFAT_DIR = r"C:/Users/bibleman/repos/readers-gnt/research/macula-greek/SBLGNT/lowfat"
 

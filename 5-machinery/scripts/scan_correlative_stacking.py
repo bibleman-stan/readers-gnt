@@ -44,6 +44,7 @@ import sys
 from pathlib import Path
 from collections import defaultdict
 from typing import List, Dict
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO_ROOT   = Path(__file__).parent.parent
 V4_DIR      = REPO_ROOT / "data" / "text-files" / "v1.5" / "grk"

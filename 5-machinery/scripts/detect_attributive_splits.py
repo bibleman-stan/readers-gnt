@@ -16,6 +16,8 @@ import os
 import re
 import glob
 from collections import defaultdict
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Paths
 REPO = r"c:\Users\bibleman\repos\readers-gnt"

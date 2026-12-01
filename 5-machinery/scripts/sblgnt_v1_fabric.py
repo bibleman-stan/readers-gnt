@@ -14,6 +14,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 LOWFAT = Path(r"C:\Users\bibleman\repos\biblical-corpora\greek-new-testament\syntax-trees\sblgnt-lowfat\xml")
 MORPH = Path(r"C:\Users\bibleman\repos\readers-gnt\research\morphgnt-sblgnt")

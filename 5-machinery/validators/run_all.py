@@ -40,6 +40,7 @@ import json
 import os
 from collections import Counter
 from pathlib import Path
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASELINE_PATH = Path(__file__).resolve().parent / ".baseline.json"
 

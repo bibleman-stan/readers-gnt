@@ -42,6 +42,7 @@ from validators.common import (
     strip_punctuation,
     SLUG_TO_FILE_NUM,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R11"
 ERROR_CLASS = "DEVIATION"

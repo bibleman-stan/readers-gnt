@@ -27,6 +27,8 @@ Usage: PYTHONIOENCODING=utf-8 py -3 5-machinery/scripts/validate_r19_genabs.py
 """
 import os, re
 from collections import defaultdict
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def _find_repo_root():
     """Repo root by MARKER, not by counting parents.

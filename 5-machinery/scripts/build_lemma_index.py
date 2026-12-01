@@ -17,6 +17,8 @@ import os
 import re
 import unicodedata
 from collections import defaultdict
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 MORPHGNT_DIR = os.path.join(os.path.dirname(__file__), '..', 'research', 'morphgnt-sblgnt')
 OUTPUT_FILE = os.path.join(os.path.dirname(__file__), '..', 'data', 'lemma_index.json')

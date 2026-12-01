@@ -15,6 +15,7 @@ import os
 import re
 import sys
 from collections import defaultdict
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # -----------------------------------------------------------------------------
 # Book table: source filename -> (NN-book subfolder, abbrev, expected chapters)

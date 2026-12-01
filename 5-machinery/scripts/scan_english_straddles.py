@@ -18,6 +18,8 @@ from __future__ import annotations
 import re
 from pathlib import Path
 from typing import List, Tuple
+import sys
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO = Path("c:/Users/bibleman/repos/readers-gnt")
 ENG_DIR = REPO / "data" / "text-files" / "v1.5" / "eng-kjv"

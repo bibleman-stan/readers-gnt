@@ -24,6 +24,7 @@ import os
 import sys
 import argparse
 from collections import defaultdict
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Ensure sibling imports work when run as script
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

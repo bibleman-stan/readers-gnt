@@ -12,6 +12,7 @@ from pathlib import Path
 import sblgnt_v1_fabric as V1
 import macula_hoti
 import gnt_overrides
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Reverse map: 2-digit book index ("01" -> "Matt", "23" -> "1John"). Used to
 # derive the override-key book label inside emit_v4(), where only `nn` is in

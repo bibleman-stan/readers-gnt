@@ -29,6 +29,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Optional
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 CANON_PATH = REPO_ROOT / "private" / "01-method" / "colometry-canon.md"

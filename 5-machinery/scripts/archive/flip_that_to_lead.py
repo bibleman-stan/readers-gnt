@@ -14,6 +14,7 @@ ends in "that" / "that," / similar and flips.
 Usage: PYTHONIOENCODING=utf-8 py -3 5-machinery/scripts/flip_that_to_lead.py [--apply]
 """
 import os, sys, re
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 def _find_repo_root():
     """Repo root by MARKER, not by counting parents.

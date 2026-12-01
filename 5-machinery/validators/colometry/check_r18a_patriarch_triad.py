@@ -45,6 +45,7 @@ from validators.common import (
     parse_chapter_file,
     write_candidates,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
 RULE_ID = "R18a"

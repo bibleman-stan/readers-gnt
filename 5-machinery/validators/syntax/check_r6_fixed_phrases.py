@@ -24,6 +24,7 @@ from validators.common import (
     load_v4_editorial,
     strip_punctuation,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R6"
 ERROR_CLASS = "MALFORMED"

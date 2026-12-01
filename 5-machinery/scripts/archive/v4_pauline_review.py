@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import copy
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 V3_DIR = r"c:\Users\bibleman\repos\readers-gnt\data\text-files\v3-colometric"
 V4_DIR = r"c:\Users\bibleman\repos\readers-gnt\data\text-files\v4-editorial"

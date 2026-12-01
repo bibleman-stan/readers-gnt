@@ -54,6 +54,7 @@ from validators.common import (
     map_tokens_to_lines,
     strip_punctuation,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R7"
 ERROR_CLASS = "MALFORMED"

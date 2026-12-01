@@ -27,6 +27,7 @@ from validators.common import (
     is_genitive_noun_or_pronoun,
     is_finite_verb,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R19"
 ERROR_CLASS = "DEVIATION"   # Layer 3 editorial

@@ -36,6 +36,7 @@ from validators.common import (
     is_vocative,
     is_2p_pronoun,
 )
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 RULE_ID = "R18"
 ERROR_CLASS = "DEVIATION"   # Layer 3 editorial
