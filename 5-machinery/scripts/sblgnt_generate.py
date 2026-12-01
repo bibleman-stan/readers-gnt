@@ -649,7 +649,7 @@ def merge_line_end_leaders(lines, v0):
         w = ws[-1]
         surf = _strip_p(_rtok(w, v0))
         is_neg = (w["mpos"] in ("D-", "ADV", "PART", "C-") and w["lemma"] in _NEG_LEM) or surf in _NEG_SURF
-        if not is_neg or len(ws) == 1:
+        if not is_neg:
             return False
         raw = _rtok(w, v0).rstrip()                       # Filter A: sentence-terminal
         if raw and raw[-1] in _SENT_TERM:

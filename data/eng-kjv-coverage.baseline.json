@@ -1,18 +1,6 @@
 {
-  "_note": "Known coverage misses: v4/grk lines with Greek content whose eng-kjv counterpart is blank. Each represents an SBLGNT-vs-KJV verse-boundary mismatch or other structural case the alignment cannot resolve. Run scripts/scan_eng_kjv_coverage.py --update-baseline after intentional structural changes.",
+  "_note": "Known coverage misses: v1.5/grk lines with Greek content whose eng-kjv counterpart is blank. Each represents an SBLGNT-vs-KJV verse-boundary mismatch or other structural case the alignment cannot resolve. Run 5-machinery/scripts/scan_eng_kjv_coverage.py --update-baseline after intentional structural changes.",
   "misses": [
-    {
-      "book": "1cor-06",
-      "ref": "6:3",
-      "line_idx": 1,
-      "grk_excerpt": "μήτιγε"
-    },
-    {
-      "book": "1cor-07",
-      "ref": "7:29",
-      "line_idx": 3,
-      "grk_excerpt": "τὸ λοιπὸν⸃"
-    },
     {
       "book": "1cor-08",
       "ref": "8:8",
@@ -21,44 +9,44 @@
     },
     {
       "book": "1cor-12",
-      "ref": "12:15",
-      "line_idx": 3,
-      "grk_excerpt": "οὐ"
-    },
-    {
-      "book": "1cor-12",
-      "ref": "12:16",
-      "line_idx": 3,
-      "grk_excerpt": "οὐ"
+      "ref": "12:2",
+      "line_idx": 0,
+      "grk_excerpt": "οἴδατε"
     },
     {
       "book": "1cor-13",
       "ref": "13:3",
-      "line_idx": 4,
+      "line_idx": 3,
       "grk_excerpt": "οὐδὲν ὠφελοῦμαι."
     },
     {
       "book": "1cor-16",
       "ref": "16:22",
-      "line_idx": 3,
+      "line_idx": 2,
       "grk_excerpt": "θά⸃."
     },
     {
       "book": "1john-02",
       "ref": "2:14",
-      "line_idx": 10,
+      "line_idx": 8,
       "grk_excerpt": "καὶ νενικήκατε τὸν πονηρόν."
     },
     {
       "book": "1john-03",
       "ref": "3:1",
-      "line_idx": 3,
+      "line_idx": 2,
       "grk_excerpt": "⸂καὶ ἐσμέν⸃."
+    },
+    {
+      "book": "1john-03",
+      "ref": "3:2",
+      "line_idx": 4,
+      "grk_excerpt": "⸀οἴδαμεν"
     },
     {
       "book": "1thess-02",
       "ref": "2:7",
-      "line_idx": 4,
+      "line_idx": 2,
       "grk_excerpt": "ὡς ⸀ἐὰν τροφὸς θάλπῃ τὰ ἑαυτῆς τέκνα·"
     },
     {
@@ -70,7 +58,7 @@
     {
       "book": "2cor-08",
       "ref": "8:13",
-      "line_idx": 3,
+      "line_idx": 1,
       "grk_excerpt": "ἀλλʼ ἐξ ἰσότητος"
     },
     {
@@ -111,6 +99,12 @@
     },
     {
       "book": "acts-03",
+      "ref": "3:17",
+      "line_idx": 1,
+      "grk_excerpt": "οἶδα"
+    },
+    {
+      "book": "acts-03",
       "ref": "3:20",
       "line_idx": 1,
       "grk_excerpt": "καὶ ἀποστείλῃ τὸν προκεχειρισμένον ὑμῖν χριστὸν Ἰησοῦν,"
@@ -118,7 +112,7 @@
     {
       "book": "acts-05",
       "ref": "5:39",
-      "line_idx": 3,
+      "line_idx": 2,
       "grk_excerpt": "ἐπείσθησαν δὲ αὐτῷ,"
     },
     {
@@ -126,12 +120,6 @@
       "ref": "13:38",
       "line_idx": 3,
       "grk_excerpt": "καὶ ἀπὸ πάντων ὧν οὐκ ἠδυνήθητε ⸀ἐν νόμῳ Μωϋσέως δικαιωθῆναι"
-    },
-    {
-      "book": "acts-16",
-      "ref": "16:11",
-      "line_idx": 3,
-      "grk_excerpt": "εἰς ⸂Νέαν Πόλιν⸃,"
     },
     {
       "book": "acts-19",
@@ -142,7 +130,7 @@
     {
       "book": "acts-24",
       "ref": "24:19",
-      "line_idx": 2,
+      "line_idx": 1,
       "grk_excerpt": "εἴ τι ἔχοιεν πρὸς ⸀ἐμέ,"
     },
     {
@@ -152,22 +140,10 @@
       "grk_excerpt": "κύριε;"
     },
     {
-      "book": "col-03",
-      "ref": "3:17",
-      "line_idx": 1,
-      "grk_excerpt": "⸂ὅ"
-    },
-    {
-      "book": "col-03",
-      "ref": "3:17",
+      "book": "acts-26",
+      "ref": "26:27",
       "line_idx": 2,
-      "grk_excerpt": "τι⸃"
-    },
-    {
-      "book": "col-04",
-      "ref": "4:6",
-      "line_idx": 2,
-      "grk_excerpt": "εἰδέναι"
+      "grk_excerpt": "οἶδα"
     },
     {
       "book": "eph-04",
@@ -194,12 +170,6 @@
       "grk_excerpt": "εἰδότες"
     },
     {
-      "book": "eph-06",
-      "ref": "6:8",
-      "line_idx": 5,
-      "grk_excerpt": "εἴτε ἐλεύθερος."
-    },
-    {
       "book": "gal-02",
       "ref": "2:16",
       "line_idx": 0,
@@ -208,7 +178,7 @@
     {
       "book": "gal-02",
       "ref": "2:19",
-      "line_idx": 2,
+      "line_idx": 1,
       "grk_excerpt": "Χριστῷ συνεσταύρωμαι·"
     },
     {
@@ -224,58 +194,22 @@
       "grk_excerpt": "(οἱ μὲν γὰρ χωρὶς ὁρκωμοσίας εἰσὶν ἱερεῖς γεγονότες,"
     },
     {
-      "book": "heb-12",
-      "ref": "12:11",
-      "line_idx": 2,
-      "grk_excerpt": "οὐ"
-    },
-    {
-      "book": "jas-03",
-      "ref": "3:1",
-      "line_idx": 2,
-      "grk_excerpt": "εἰδότες"
-    },
-    {
-      "book": "john-07",
-      "ref": "7:22",
-      "line_idx": 1,
-      "grk_excerpt": "οὐχ"
+      "book": "john-03",
+      "ref": "3:2",
+      "line_idx": 3,
+      "grk_excerpt": "οἴδαμεν"
     },
     {
       "book": "john-08",
-      "ref": "8:25",
-      "line_idx": 4,
-      "grk_excerpt": "τι⸃"
-    },
-    {
-      "book": "john-09",
-      "ref": "9:9",
-      "line_idx": 3,
-      "grk_excerpt": "Οὐχί,"
-    },
-    {
-      "book": "john-13",
-      "ref": "13:3",
+      "ref": "8:37",
       "line_idx": 0,
-      "grk_excerpt": "⸀εἰδὼς"
-    },
-    {
-      "book": "john-14",
-      "ref": "14:13",
-      "line_idx": 1,
-      "grk_excerpt": "τι"
+      "grk_excerpt": "οἶδα"
     },
     {
       "book": "john-16",
       "ref": "16:7",
-      "line_idx": 5,
-      "grk_excerpt": "ἐὰν δὲ πορευθῶ,"
-    },
-    {
-      "book": "john-16",
-      "ref": "16:7",
-      "line_idx": 6,
-      "grk_excerpt": "πέμψω αὐτὸν πρὸς ὑμᾶς."
+      "line_idx": 4,
+      "grk_excerpt": "ἐὰν δὲ πορευθῶ, πέμψω αὐτὸν πρὸς ὑμᾶς."
     },
     {
       "book": "john-19",
@@ -285,14 +219,14 @@
     },
     {
       "book": "john-21",
-      "ref": "21:12",
+      "ref": "21:15",
       "line_idx": 5,
-      "grk_excerpt": "εἰδότες"
+      "grk_excerpt": "σὺ οἶδας"
     },
     {
       "book": "luke-05",
       "ref": "5:36",
-      "line_idx": 2,
+      "line_idx": 1,
       "grk_excerpt": "εἰ δὲ μήγε,"
     },
     {
@@ -316,7 +250,7 @@
     {
       "book": "luke-10",
       "ref": "10:6",
-      "line_idx": 2,
+      "line_idx": 1,
       "grk_excerpt": "εἰ δὲ μήγε,"
     },
     {
@@ -336,6 +270,12 @@
       "ref": "14:32",
       "line_idx": 0,
       "grk_excerpt": "εἰ δὲ μήγε,"
+    },
+    {
+      "book": "luke-20",
+      "ref": "20:21",
+      "line_idx": 2,
+      "grk_excerpt": "οἴδαμεν"
     },
     {
       "book": "luke-20",
@@ -376,13 +316,19 @@
     {
       "book": "mark-12",
       "ref": "12:14",
-      "line_idx": 9,
-      "grk_excerpt": "δῶμεν"
+      "line_idx": 2,
+      "grk_excerpt": "οἴδαμεν"
     },
     {
       "book": "mark-12",
       "ref": "12:14",
       "line_idx": 10,
+      "grk_excerpt": "δῶμεν"
+    },
+    {
+      "book": "mark-12",
+      "ref": "12:14",
+      "line_idx": 11,
       "grk_excerpt": "ἢ μὴ δῶμεν;"
     },
     {
@@ -404,27 +350,21 @@
       "grk_excerpt": "ἀμήν.⟧ ⁹⟦Ἀναστὰς δὲ πρωῒ πρώτῃ σαββάτου ἐφάνη πρῶτον Μαρίᾳ τ"
     },
     {
-      "book": "matt-21",
-      "ref": "21:3",
-      "line_idx": 1,
-      "grk_excerpt": "ἐρεῖτε"
+      "book": "matt-22",
+      "ref": "22:16",
+      "line_idx": 2,
+      "grk_excerpt": "οἴδαμεν"
     },
     {
       "book": "phil-01",
       "ref": "1:16",
       "line_idx": 0,
-      "grk_excerpt": "οἱ μὲν ἐξ ⸂ἀγάπης,"
+      "grk_excerpt": "οἱ μὲν ἐξ ⸂ἀγάπης, εἰδότες"
     },
     {
       "book": "phil-01",
       "ref": "1:16",
       "line_idx": 1,
-      "grk_excerpt": "εἰδότες"
-    },
-    {
-      "book": "phil-01",
-      "ref": "1:16",
-      "line_idx": 2,
       "grk_excerpt": "ὅτι εἰς ἀπολογίαν τοῦ εὐαγγελίου κεῖμαι⸃,"
     },
     {
@@ -437,31 +377,13 @@
       "book": "phil-01",
       "ref": "1:17",
       "line_idx": 1,
-      "grk_excerpt": "οὐχ ἁγνῶς,"
-    },
-    {
-      "book": "phil-01",
-      "ref": "1:17",
-      "line_idx": 2,
-      "grk_excerpt": "οἰόμενοι"
-    },
-    {
-      "book": "phil-01",
-      "ref": "1:17",
-      "line_idx": 3,
-      "grk_excerpt": "θλῖψιν ἐγείρειν τοῖς δεσμοῖς μου⸃."
+      "grk_excerpt": "οὐχ ἁγνῶς, οἰόμενοι θλῖψιν ἐγείρειν τοῖς δεσμοῖς μου⸃."
     },
     {
       "book": "phil-02",
       "ref": "2:7",
       "line_idx": 1,
-      "grk_excerpt": "καὶ σχήματι εὑρεθεὶς"
-    },
-    {
-      "book": "phil-02",
-      "ref": "2:7",
-      "line_idx": 2,
-      "grk_excerpt": "ὡς ἄνθρωπος"
+      "grk_excerpt": "καὶ σχήματι εὑρεθεὶς ὡς ἄνθρωπος"
     },
     {
       "book": "phil-03",
@@ -490,32 +412,8 @@
     {
       "book": "rev-17",
       "ref": "17:9",
-      "line_idx": 3,
-      "grk_excerpt": "καὶ βασιλεῖς ⸂ἑπτά εἰσιν⸃·"
-    },
-    {
-      "book": "rom-06",
-      "ref": "6:9",
-      "line_idx": 0,
-      "grk_excerpt": "εἰδότες"
-    },
-    {
-      "book": "rom-09",
-      "ref": "9:12",
-      "line_idx": 1,
-      "grk_excerpt": "ὅτι Ὁ μείζων δουλεύσει τῷ ἐλάσσονι·"
-    },
-    {
-      "book": "rom-11",
-      "ref": "11:20",
-      "line_idx": 4,
-      "grk_excerpt": "⸂ὑψηλὰ φρόνει⸃,"
-    },
-    {
-      "book": "titus-02",
-      "ref": "2:3",
       "line_idx": 2,
-      "grk_excerpt": "καλοδιδασκάλους,"
+      "grk_excerpt": "καὶ βασιλεῖς ⸂ἑπτά εἰσιν⸃·"
     }
   ]
 }
