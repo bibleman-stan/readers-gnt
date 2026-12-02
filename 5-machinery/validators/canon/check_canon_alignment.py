@@ -31,7 +31,11 @@ from pathlib import Path
 from typing import Optional
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+# 5-machinery/validators/canon/<this> -> parents[3] is the repo root. It read
+# parents[2] (= 5-machinery/) from 2026-08-10 (2090e2dd) to 2026-12-01: the canon
+# path did not exist, _load_canon() returned "" silently, and every verdict was
+# computed against nothing.
+REPO_ROOT = Path(__file__).resolve().parents[3]
 CANON_PATH = REPO_ROOT / "private" / "01-method" / "colometry-canon.md"
 REPORT_PATH = REPO_ROOT / "5-machinery/validators" / ".canon-alignment.md"
 
@@ -392,10 +396,11 @@ def _load_canon() -> str:
     """Load and cache the canon markdown."""
     global _CANON_SOURCE
     if _CANON_SOURCE is None:
-        if CANON_PATH.exists():
-            _CANON_SOURCE = CANON_PATH.read_text(encoding="utf-8", errors="replace")
-        else:
-            _CANON_SOURCE = ""
+        if not CANON_PATH.exists():
+            # A checker that cannot see its input must say so, not report clean.
+            sys.exit(f"check_canon_alignment: canon not found at {CANON_PATH} "
+                     "(private/ junction missing?) — refusing to report")
+        _CANON_SOURCE = CANON_PATH.read_text(encoding="utf-8", errors="replace")
     return _CANON_SOURCE
 
 
