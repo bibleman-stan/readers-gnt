@@ -1,7 +1,7 @@
 """
-check_r19_genabs.py — Layer 2 colometry validator for Rule R19.
+check_r19_genabs.py — Layer 2 colometry validator for Rule GNT-R19.
 
-R19: Gen abs always gets its own line (no unless-cases, canon §3.10 / SJ #5).
+GNT-R19: Gen abs always gets its own line (no unless-cases, canon §3.10 / SJ #5).
 Violation: line containing an anarthrous gen ptc + agreeing gen subject AND a
 finite verb — gen abs co-linear with main clause.
 Adnominal exclusion: gen article immediately before ptc.
@@ -29,7 +29,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R19"
+RULE_ID = "GNT-R19"
 ERROR_CLASS = "DEVIATION"   # Layer 3 editorial
 
 # Known false positives — attributive NP structures the current adjacency
@@ -60,7 +60,7 @@ ERROR_CLASS = "DEVIATION"   # Layer 3 editorial
 #                    (closed list of ἐγένετο-temporal-frame patterns).
 #
 # Engineering follow-up (not yet implemented — corpus baseline currently 0
-# emissions across R19, so allowlist suppression is operationally sufficient):
+# emissions across GNT-R19, so allowlist suppression is operationally sufficient):
 #   (a) Widen Class B's "adjacent head" scan from 2 positions to 3+ when the
 #       ptc-noun pair is itself separated by 1-2 positions.
 #   (b) Add Class C: ptc + intervening-nom-head + gen-noun three-token pattern.
@@ -68,9 +68,9 @@ ERROR_CLASS = "DEVIATION"   # Layer 3 editorial
 #   (d) Add Class E: ἐγένετο + gen-abs formulaic temporal frame (closed list).
 #
 # Per canon §3 Pairwise Precedence Catalogue + 5-machinery/validators/README.md
-# "Detector precedence discipline": R19 (Tier 3) yields to higher-priority
+# "Detector precedence discipline": GNT-R19 (Tier 3) yields to higher-priority
 # rules at the same locus. The 5 FPs above are class-disambiguation cases,
-# NOT R6/R7 tier-yields — the audit's "yield to R7/R6" framing doesn't match
+# NOT GNT-R6/GNT-R7 tier-yields — the audit's "yield to GNT-R7/GNT-R6" framing doesn't match
 # the actual FPs. Class-based refinement of _is_attributive_gen_ptc is the
 # right shape.
 _KNOWN_FP_ALLOWLIST: frozenset[tuple[str, int, int]] = frozenset({
@@ -283,7 +283,7 @@ def _bind_line(text: str, verse_tokens: list) -> list:
     return line_tokens
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R19 violations in this chapter.
+    """Return Candidate objects flagging GNT-R19 violations in this chapter.
 
     Uses MorphGNT (not Macula ClauseInfo) because gen-abs detection requires
     per-word pos + parsing strings that ClauseInfo does not expose.
@@ -337,7 +337,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                     context = _build_context(verses, ch_num, vs_num, line)
                     rationale = (
                         f"Gen abs ({ptc}/{ptc_l} + {subj}/{subj_l}) co-linear "
-                        f"with finite verb {fin}/{fin_l} — R19: gen abs always own line"
+                        f"with finite verb {fin}/{fin_l} — GNT-R19: gen abs always own line"
                     )
                     candidates.append(emit_candidate(
                         verse_ref=verse_ref,
@@ -371,11 +371,11 @@ def _build_context(verses: list[dict], ch: int, vs: int, target_line: str) -> st
 
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     if not all_candidates:
-        return "## R19 violations\n\nNo violations found.\n"
+        return "## GNT-R19 violations\n\nNo violations found.\n"
     lines = [
-        "## R19 violations",
+        "## GNT-R19 violations",
         "",
-        "Rule R19: genitive absolute always gets its own line (no unless-cases).",
+        "Rule GNT-R19: genitive absolute always gets its own line (no unless-cases).",
         "All violations are STRONG-SPLIT.",
         f"Total: {len(all_candidates)}",
         "",
@@ -390,7 +390,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R19 validator: genitive absolute must be on its own line."
+        description="GNT-R19 validator: genitive absolute must be on its own line."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'acts')")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -412,7 +412,7 @@ def main() -> None:
             except FileNotFoundError:
                 break   # no more chapters for this book
             except Exception as exc:  # noqa: BLE001
-                print(f"[R19] WARNING: {book} ch.{ch} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R19] WARNING: {book} ch.{ch} skipped — {exc}", file=sys.stderr)
 
     report = _format_markdown(all_candidates)
 
@@ -421,7 +421,7 @@ def main() -> None:
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R19] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R19] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

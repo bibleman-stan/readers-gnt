@@ -444,7 +444,7 @@ def _has_substantival_participle(line_text, book_slug, chapter, verse):
 
 # ---------- canonized exception filters ----------
 
-# Gen-abs detection (R19: gen abs ALWAYS gets its own line)
+# Gen-abs detection (GNT-R19: gen abs ALWAYS gets its own line)
 _NOMINAL_POS = {'N-', 'RP', 'RD', 'RI', 'RR', 'RS'}  # 'RA' (article) excluded — articles mark attributive phrases, not gen-abs subjects
 
 
@@ -468,7 +468,7 @@ def _is_genitive_nominal(pos, parsing):
 def is_genitive_absolute(line_text, book_slug, chapter, verse):
     """True if the line is a genitive absolute (gen ptc + gen subject).
 
-    Per canon R19, gen abs ALWAYS get their own line. Cross-verse-aware
+    Per canon GNT-R19, gen abs ALWAYS get their own line. Cross-verse-aware
     via _parse_line_with_verse_markers + _build_multi_verse_lookup.
     """
     word_verse_pairs = _parse_line_with_verse_markers(line_text, verse)
@@ -639,7 +639,7 @@ def find_merge_candidates(filepath, book_slug):
             if _has_substantival_participle(line_cur, book_slug, ch, vs):
                 continue
 
-            # Genitive absolute (R19): gen ptc + gen subject = grammatically
+            # Genitive absolute (GNT-R19): gen ptc + gen subject = grammatically
             # independent, ALWAYS its own line. Skip silently (canon-mandated
             # exception, not a candidate for merge or flag).
             if is_genitive_absolute(line_cur, book_slug, ch, vs):

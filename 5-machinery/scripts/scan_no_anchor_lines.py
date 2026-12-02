@@ -128,11 +128,11 @@ def _is_participle(pos, parsing):
     return parsing[3] == "P"
 
 
-# Per Canon §3.1 R1 + §3.10 R20: only participles "standing as predicate"
+# Per Canon §3.1 GNT-R1 + §3.10 GNT-R20: only participles "standing as predicate"
 # anchor a line. Adverbial/attributive participles do NOT anchor.
 # A non-genitive participle is treated as predicate-participle (anchor) only
 # if its lemma is a state/posture verb that reconstructs as own predication
-# via ellipsis of εἰμί (R20 split test). Conservative whitelist; extend on
+# via ellipsis of εἰμί (GNT-R20 split test). Conservative whitelist; extend on
 # evidence.
 PREDICATE_PTC_LEMMAS = {
     "ἵστημι",      # stand (Luke 1:11 ἑστώς)
@@ -151,7 +151,7 @@ PREDICATE_PTC_LEMMAS = {
 
 
 def _is_predicate_participle(word):
-    """True if the participle 'stands as predicate' per R1 §3.1 + R20 §3.10:
+    """True if the participle 'stands as predicate' per GNT-R1 §3.1 + GNT-R20 §3.10:
     - genitive case (gen abs: own subject), OR
     - lemma is a state/posture verb (predicate via ellipsis of εἰμί).
     All other participles (adverbial / attributive / circumstantial)
@@ -173,7 +173,7 @@ def _prev_line_has_finite(prev_words):
     """True if the previous line carries a finite verb (used by the
     substantive carve-out: a κaί-led / δέ-led substantive that follows a
     finite-predicated line is a coordinated subject continuation, not an
-    independent anchor — per R1 'substantive head' carve-out)."""
+    independent anchor — per GNT-R1 'substantive head' carve-out)."""
     if not prev_words:
         return False
     for w in prev_words:
@@ -229,7 +229,7 @@ def _line_words_with_morph(line_text, verse_queue):
 def _line_has_anchor(words, prev_words=None):
     """Return (has_anchor, reason) where reason is a short tag.
 
-    Per Canon §3.1 R1 (with §3.10 R20 participle scope):
+    Per Canon §3.1 GNT-R1 (with §3.10 GNT-R20 participle scope):
     - A finite verb (tag: 'fin-verb')
     - An infinitive (tag: 'inf')
     - A participle STANDING AS PREDICATE (gen abs OR state/posture-lemma) —
@@ -249,7 +249,7 @@ def _line_has_anchor(words, prev_words=None):
         if _is_predicate_participle(w):
             return True, f"pred-ptc:{w['cleaned']}"
 
-    # R1 substantive carve-out (Canon §3.1): a κaί-led / δέ-led line whose
+    # GNT-R1 substantive carve-out (Canon §3.1): a κaί-led / δέ-led line whose
     # first substantive is in nominative case, when the previous line already
     # carries a finite-verb predication, is a coordinated subject continuation
     # — NOT an "independently predicated topic of its own line." Block

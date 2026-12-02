@@ -6,7 +6,7 @@ frame with its content via mid-line ὅτι.
 Class instance: Matt 8:11 `λέγω δὲ ὑμῖν ὅτι πολλοὶ ἀπὸ ἀνατολῶν καὶ
 δυσμῶν ἥξουσιν` — speech verb + ὅτι + quote content all on ONE line.
 
-R11 says speech-intros own their line; content follows on next line.
+GNT-R11 says speech-intros own their line; content follows on next line.
 The ὅτι LEADS the content line (ὅτι-LEAD canon, commit 2e3cf85 /
 2026-04-18). Split produces:
     line 1:  speech-verb [+ particles/objects before ὅτι]
@@ -61,11 +61,11 @@ SPEECH_DECL_LEMMAS = {
     "ἀποκρίνομαι",
     "κράζω", "κραυγάζω", "βοάω",
     "ἀκούω",  # "hear that..."
-    "γινώσκω", "οἶδα", "ὁράω", "βλέπω", "πιστεύω",  # cognition (R10 merge side)
+    "γινώσκω", "οἶδα", "ὁράω", "βλέπω", "πιστεύω",  # cognition (GNT-R10 merge side)
     "γέγραπται",  # perfect passive "it is written"
     "γράφω",
 }
-# These cognition lemmas merge per R10 — flag separately
+# These cognition lemmas merge per GNT-R10 — flag separately
 COGNITION_LEMMAS = {"γινώσκω", "οἶδα", "ὁράω", "βλέπω", "πιστεύω", "ἀκούω"}
 
 HOTI_FORMS = {"ὅτι"}
@@ -208,8 +208,8 @@ def main():
     lines.append(f"**Count:** {len(findings)} candidates\n")
     lines.append("**Signature:** single line contains speech/declaration/cognition verb + mid-line ὅτι + ≥2 tokens of content past ὅτι. Class instance: Matt 8:11 `λέγω δὲ ὑμῖν ὅτι πολλοὶ ἀπὸ ἀνατολῶν καὶ δυσμῶν ἥξουσιν`.\n")
     lines.append("**Proposed split:** before ὅτι. ὅτι LEADS the content line (ὅτι-LEAD canon). Never dropped — line break only.\n")
-    lines.append(f"- Speech/declaration: {by_cog['speech_decl']}  → split (R11)")
-    lines.append(f"- Cognition: {by_cog['cognition']}  → MERGE per R10 (already correct as-is; listed for audit only)")
+    lines.append(f"- Speech/declaration: {by_cog['speech_decl']}  → split (GNT-R11)")
+    lines.append(f"- Cognition: {by_cog['cognition']}  → MERGE per GNT-R10 (already correct as-is; listed for audit only)")
     lines.append("")
     lines.append("## By book")
     for k, v in sorted(by_book.items(), key=lambda x: -x[1]):
@@ -224,7 +224,7 @@ def main():
         lines.append(f"          `{f['right']}`")
         lines.append("")
     if by_cog["cognition"]:
-        lines.append("## Cognition verbs (MERGE per R10 — no action needed)")
+        lines.append("## Cognition verbs (MERGE per GNT-R10 — no action needed)")
         for f in findings:
             if not f["is_cognition"]: continue
             lines.append(f"- {f['book']} {f['ref']} ({f['speech_verb_lemma']}): `{f['line']}`")
@@ -232,7 +232,7 @@ def main():
         f.write("\n".join(lines))
     print(f"{len(findings)} total candidates")
     print(f"  Speech/declaration (SPLIT): {by_cog['speech_decl']}")
-    print(f"  Cognition (no action, R10 merge): {by_cog['cognition']}")
+    print(f"  Cognition (no action, GNT-R10 merge): {by_cog['cognition']}")
     print(f"\nBy book:")
     for k, v in sorted(by_book.items(), key=lambda x: -x[1]):
         print(f"  {k:10s} {v}")

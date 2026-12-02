@@ -1,7 +1,7 @@
 """
-check_r10_hoti_complementizer.py — Layer 3 validator for Rule R10.
+check_r10_hoti_complementizer.py — Layer 3 validator for Rule GNT-R10.
 
-R10 (canon §3.5): ὅτι complementizer treatment depends on verb class.
+GNT-R10 (canon §3.5): ὅτι complementizer treatment depends on verb class.
 
   Cognition / perception / belief verbs → MERGE (ὅτι-clause is syntactic object).
   Declaration / speech / writing verbs  → SPLIT (ὅτι leads its own line).
@@ -46,7 +46,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R10"
+RULE_ID = "GNT-R10"
 ERROR_CLASS = "DEVIATION"
 
 # ─── Verb class closed lists (canon §3.5 + Registry) ─────────────────────────
@@ -146,7 +146,7 @@ def _line_contains_hoti(line_tokens: list) -> bool:
 # ─── Core checker ─────────────────────────────────────────────────────────────
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R10 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R10 violations in this chapter."""
     v4 = load_v4_editorial(book, chapter)
     morph = load_morphgnt_book_with_lemma(book)
 
@@ -189,7 +189,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                                 tag="MERGE-CANDIDATE",
                                 error_class=ERROR_CLASS,
                                 rationale=(
-                                    f"R10: cognition-class verb '{cog_lemma}' ends line; "
+                                    f"GNT-R10: cognition-class verb '{cog_lemma}' ends line; "
                                     f"next line opens ὅτι — complement should merge onto "
                                     f"same line (ὅτι clause is syntactic object)"
                                 ),
@@ -224,7 +224,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                         tag="SPLIT-CANDIDATE",
                         error_class=ERROR_CLASS,
                         rationale=(
-                            f"R10: declaration-class verb '{decl_lemma}' and ὅτι on same line — "
+                            f"GNT-R10: declaration-class verb '{decl_lemma}' and ὅτι on same line — "
                             f"ὅτι should lead the next line (declaration verb stands alone)"
                         ),
                         context=context,
@@ -244,11 +244,11 @@ def _build_context(v4_lines: list, line_index: int) -> str:
 
 def _format_report(candidates: List[Candidate]) -> str:
     if not candidates:
-        return "## R10 hoti-complementizer\n\nNo violations found.\n"
+        return "## GNT-R10 hoti-complementizer\n\nNo violations found.\n"
     merge_c = [c for c in candidates if c.tag == "MERGE-CANDIDATE"]
     split_c = [c for c in candidates if c.tag == "SPLIT-CANDIDATE"]
     lines = [
-        f"## R10 hoti-complementizer — {len(candidates)} violation(s) "
+        f"## GNT-R10 hoti-complementizer — {len(candidates)} violation(s) "
         f"({len(merge_c)} MERGE-CANDIDATE, {len(split_c)} SPLIT-CANDIDATE)\n"
     ]
     for c in candidates:
@@ -264,7 +264,7 @@ def _format_report(candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R10 validator: ὅτι complementizer — cognition vs. declaration verbs."
+        description="GNT-R10 validator: ὅτι complementizer — cognition vs. declaration verbs."
     )
     parser.add_argument("--book", help="Restrict to one book slug (e.g. 'mark')")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -287,7 +287,7 @@ def main() -> None:
             except FileNotFoundError:
                 break
             except Exception as exc:
-                print(f"[R10] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R10] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
                 ch += 1
                 if ch > 200:
                     break
@@ -296,16 +296,16 @@ def main() -> None:
             try:
                 all_candidates.extend(check_book_chapter(slug, chapter_num))
             except Exception as exc:
-                print(f"[R10] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R10] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
 
     report = _format_report(all_candidates)
-    print(f"[R10] {len(all_candidates)} violation(s) found.", file=sys.stderr)
+    print(f"[GNT-R10] {len(all_candidates)} violation(s) found.", file=sys.stderr)
 
     if args.output:
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R10] Report written to {args.output}")
+        print(f"[GNT-R10] Report written to {args.output}")
     else:
         print(report)
 

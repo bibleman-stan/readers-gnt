@@ -1,5 +1,5 @@
 """Dump deployed-vs-regenerated ATU partition for the changed verses, so the
-R10/neg refinement can be audited verse-by-verse."""
+GNT-R10/neg refinement can be audited verse-by-verse."""
 import sys, io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 import sblgnt_v1_fabric as V1

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-sweep_r19_genabs.py — R19 corrective sweep. Splits gen-abs-jammed lines
-so the gen abs takes its own line per R19.
+sweep_r19_genabs.py — GNT-R19 corrective sweep. Splits gen-abs-jammed lines
+so the gen abs takes its own line per GNT-R19.
 
 Split-point heuristic:
   Start at max(ptc_pos, subj_pos) = the last token of the gen-abs core.
@@ -157,7 +157,7 @@ def split_endpoint(tokens, ptc_idx, subj_idx):
             break
         end = i
         i += 1
-    # Back off if endpoint is a dangling conjunction (R2 violation).
+    # Back off if endpoint is a dangling conjunction (GNT-R2 violation).
     # Conjunction lemmas never end a line, whether tagged C- (connector)
     # or D- (adverbial — e.g., καί "also" in Acts 28:9 is D-, not C-).
     TRAIL_LEMMAS = {"καί", "δέ", "ἀλλά", "γάρ", "οὖν", "τέ", "μέν"}
@@ -226,7 +226,7 @@ def compute_split(line_text, verse_tokens_view):
     # Line must have a finite verb that is NOT obviously subordinate.
     # A finite verb preceded within 2 positions by τί/τίς/ὅς/ὅπου/ὅταν/etc.
     # is inside an embedded clause (indirect question, relative), not
-    # the main clause — so R19 isn't violated on this line.
+    # the main clause — so GNT-R19 isn't violated on this line.
     SUB_MARKERS = {"τί", "τίς", "ὅς", "ὅσος", "ὅστις", "ὅπου", "ὅθεν",
                    "οὗ", "ὅτε", "ἕως", "ὅταν", "ὅτι", "ἵνα", "ὥστε",
                    "εἰ", "ἐάν", "καθώς"}
@@ -300,7 +300,7 @@ def main(apply_changes):
             for e in edits:
                 all_edits.append((f"{ent}/{fn}", *e))
     mode = "APPLIED" if apply_changes else "DRY-RUN"
-    print(f"=== R19 SWEEP ({mode}) ===\n")
+    print(f"=== GNT-R19 SWEEP ({mode}) ===\n")
     print(f"{len(all_edits)} splits proposed:\n")
     for fn, ref, orig, l1, l2 in all_edits:
         print(f"{fn} {ref}:")

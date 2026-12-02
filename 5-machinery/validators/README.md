@@ -23,7 +23,7 @@ project's three-layer architecture (canon §0):
 
 Each validator module exposes:
 
-- `RULE_ID` — e.g. `"R2"`, `"R18"`
+- `RULE_ID` — e.g. `"GNT-R2"`, `"GNT-R18"`
 - `ERROR_CLASS` — `"MALFORMED"` or `"DEVIATION"`
 - `check_book_chapter(book: str, chapter: int) -> list[Candidate]`
 
@@ -126,7 +126,7 @@ When implementing a new detector at Layer 3 (`5-machinery/validators/colometry/`
 
 The canon §3 Pairwise Precedence Catalogue documents these gaps explicitly. Closing them is engineering work that surfaces when the corpus baseline regresses (currently all three detectors emit 0 candidates against v4/grk, so the gaps are theoretical-only).
 
-- **`check_r19_genabs.py`** — `_KNOWN_FP_ALLOWLIST` (5 entries) is a symptom-patch for attributive-participle false-positives. The 2026-05-13 pass added Class B check 4 catching heb 11:1 as class-based; 4 entries remain (john 7:38, 2cor 6:16, matt 9:10, phil 2:15). Each remaining entry has its target class-fix documented in the file's inline comment (widen-window / inter-line-NP / ἐγένετο-formula). The audit-named "yield to R7/R6" framing doesn't match the actual FPs — they're attributive-ptc disambiguation cases.
+- **`check_r19_genabs.py`** — `_KNOWN_FP_ALLOWLIST` (5 entries) is a symptom-patch for attributive-participle false-positives. The 2026-05-13 pass added Class B check 4 catching heb 11:1 as class-based; 4 entries remain (john 7:38, 2cor 6:16, matt 9:10, phil 2:15). Each remaining entry has its target class-fix documented in the file's inline comment (widen-window / inter-line-NP / ἐγένετο-formula). The audit-named "yield to GNT-R7/GNT-R6" framing doesn't match the actual FPs — they're attributive-ptc disambiguation cases.
 - **`check_r18_vocative.py`** — R7-yield short-circuit added 2026-05-13 (defensive against future edits; current baseline unchanged).
 - **`5-machinery/validators/run_all.py`** — alphabetical iteration; no runner-level precedence. With ~13 implemented detectors and the per-detector yield pattern above, runner-level ordering is not critical yet. Revisit when detector count grows or when a future detector cannot enforce its own yields internally.
 
@@ -162,10 +162,10 @@ These are bugs in the Pass C / Pass B / etc. alignment-distribution logic at `at
 ### When to add a yield check
 
 If a new candidate emission would fire on a locus where:
-- Layer 1 (R2–R7) already prohibits the relevant break → yield
-- A higher-tier formula-integrity rule (R6, R11, R18a-GNT) governs the span → yield
-- A complement-integrity rule (M2, R10) governs → yield
-- A merge-override (M1, M3, M4, M4-GNT-1) is the proper resolution → yield
+- Layer 1 (GNT-R2–GNT-R7) already prohibits the relevant break → yield
+- A higher-tier formula-integrity rule (GNT-R6, GNT-R11, GNT-R18a) governs the span → yield
+- A complement-integrity rule (M2, GNT-R10) governs → yield
+- A merge-override (M1, M3, M4, GNT-M4-1) is the proper resolution → yield
 
 Reference the canon Pairwise Precedence Catalogue for the authoritative list of stated precedences.
 

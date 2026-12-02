@@ -1,7 +1,7 @@
 """
-check_r28_speech_act_frame.py — Layer 3 colometry validator for R28-ext.
+check_r28_speech_act_frame.py — Layer 3 colometry validator for GNT-R28-ext.
 
-R28-ext (canon §3.6 "Speech-Act Announcement After Frame"):
+GNT-R28-ext (canon §3.6 "Speech-Act Announcement After Frame"):
   When a finite speech verb (λέγω/εἶπον/φημί) that introduces direct speech
   co-occurs on the same v1.5/grk line with a substantive preceding
   adverbial frame (temporal ὡς/ὅτε/ὅταν clause OR participial-absolute cluster
@@ -17,12 +17,12 @@ Detection path (MorphGNT-only; no Macula dependency):
      (b) A participial token with ≥3 token cluster before the speech verb
          (proxy for "substantive participial frame")
 
-Exclusions applied (canon §3.6 R28-ext closed list):
-  X1  ὅτι immediately after speech verb → R10 governs (indirect speech)
+Exclusions applied (canon §3.6 GNT-R28-ext closed list):
+  X1  ὅτι immediately after speech verb → GNT-R10 governs (indirect speech)
   X2  λέγων/εἰπών participial immediately before/after speech verb
       → ἀπεκρίθη+λέγων Hebraism, not a substantive frame
   X3  Frame already on prior line (only same-line co-occurrence in scope)
-  X4  Speech verb is inside a subordinate clause (F1 filter from R11)
+  X4  Speech verb is inside a subordinate clause (F1 filter from GNT-R11)
 
 All violations are STRONG-SPLIT (no REVIEW-REQUIRED cases; the rule is mechanical).
 """
@@ -44,7 +44,7 @@ from validators.common import (
     is_finite_verb,
 )
 
-RULE_ID = "R28ext"
+RULE_ID = "GNT-R28-ext"
 ERROR_CLASS = "DEVIATION"
 
 BOOKS: list[str] = [
@@ -72,7 +72,7 @@ TEMPORAL_CONJ: frozenset[str] = frozenset({
 
 # Participial forms that mark speech-introduction manner markers → Exclusion 2.
 # These participial lemmas function as redundant manner markers co-occurring
-# with the finite speech verb; they are NOT substantive frames triggering R28-ext.
+# with the finite speech verb; they are NOT substantive frames triggering GNT-R28-ext.
 #   - λέγω / εἶπον: the ἀπεκρίθη+λέγων Hebraism (bare saying-continuation)
 #   - ἀποκρίνομαι: the ubiquitous ἀποκριθείς+εἶπεν Hebraism in the Synoptics
 #     (literally "answering, he said") — this is a single speech event, not frame+speech
@@ -171,7 +171,7 @@ def _has_substantive_participial_frame(
 
 
 def _exclusion_hoti_follows_speech(tokens: list, speech_verb_idx: int) -> bool:
-    """Exclusion 1: ὅτι immediately follows the speech verb → R10 governs."""
+    """Exclusion 1: ὅτι immediately follows the speech verb → GNT-R10 governs."""
     for i in range(speech_verb_idx + 1, min(len(tokens), speech_verb_idx + 3)):
         w, _pos, _parsing, lemma = tokens[i]
         if lemma == "ὅτι" or strip_punctuation(w) == "ὅτι":
@@ -258,7 +258,7 @@ def _build_context(verses: list[dict], ch: int, vs: int, target_line: str) -> st
 # ─── Core check ──────────────────────────────────────────────────────────────
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R28-ext violations in this chapter.
+    """Return Candidate objects flagging GNT-R28-ext violations in this chapter.
 
     A violation is a v1.5/grk line that:
       - ends with · or : (speech-intro marker)
@@ -320,7 +320,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                 line_index += 1
                 continue
 
-            # Exclusion 1: ὅτι follows speech verb → R10
+            # Exclusion 1: ὅτι follows speech verb → GNT-R10
             if _exclusion_hoti_follows_speech(lt, sv_idx):
                 line_index += 1
                 continue
@@ -354,7 +354,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 
             rationale = (
                 f"Finite speech verb {sv_word!r} ({sv_lemma}) co-linear with "
-                f"{frame_desc} — R28-ext: frame and speech-intro must split"
+                f"{frame_desc} — GNT-R28-ext: frame and speech-intro must split"
             )
             context = _build_context(verses, ch_num, vs_num, line)
             candidates.append(emit_candidate(
@@ -376,11 +376,11 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     if not all_candidates:
-        return "## R28-ext violations\n\nNo violations found.\n"
+        return "## GNT-R28-ext violations\n\nNo violations found.\n"
     lines = [
-        "## R28-ext violations",
+        "## GNT-R28-ext violations",
         "",
-        "Rule R28-ext (§3.6): adverbial frame + finite speech verb co-linear — must split.",
+        "Rule GNT-R28-ext (§3.6): adverbial frame + finite speech verb co-linear — must split.",
         "All violations are STRONG-SPLIT.",
         f"Total: {len(all_candidates)}",
         "",
@@ -399,7 +399,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R28-ext validator: adverbial frame + speech verb must split."
+        description="GNT-R28-ext validator: adverbial frame + speech verb must split."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'luke')")
     parser.add_argument(
@@ -426,7 +426,7 @@ def main() -> None:
                 break
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R28ext] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R28-ext] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -440,7 +440,7 @@ def main() -> None:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
         print(
-            f"[R28ext] Report written to {args.output} "
+            f"[GNT-R28-ext] Report written to {args.output} "
             f"({len(all_candidates)} violations)"
         )
     else:

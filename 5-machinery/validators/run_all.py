@@ -17,7 +17,7 @@ Modes:
 
 Filters (apply to any mode):
     --books matt mark ...   Restrict to specific book slugs
-    --validators R2 R18 ... Restrict to specific rule IDs
+    --validators GNT-R2 GNT-R18 ... Restrict to specific rule IDs
     --verbose               Print progress per chapter
 
 Exit codes:
@@ -67,7 +67,7 @@ def discover_validators():
     """Import all check_* modules from 5-machinery/validators/syntax/ and 5-machinery/validators/colometry/.
 
     Each module must expose:
-        RULE_ID     : str   (e.g. "R2")
+        RULE_ID     : str   (e.g. "GNT-R2")
         ERROR_CLASS : str   (e.g. "MALFORMED" | "DEVIATION")
         check_book_chapter(book: str, chapter: int) -> list[Candidate]
 
@@ -292,7 +292,7 @@ def _build_parser():
         "--validators",
         nargs="+",
         metavar="RULE_ID",
-        help="Restrict to these rule IDs (e.g. R2 R18).",
+        help="Restrict to these rule IDs (e.g. GNT-R2 GNT-R18).",
     )
     p.add_argument(
         "--output",

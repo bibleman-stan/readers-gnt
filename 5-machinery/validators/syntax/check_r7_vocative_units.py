@@ -1,27 +1,27 @@
 """
-check_r7_vocative_units.py — Layer 1 validator for Rule R7.
+check_r7_vocative_units.py — Layer 1 validator for Rule GNT-R7.
 
-R7: Multi-word vocative units are indivisible.
+GNT-R7: Multi-word vocative units are indivisible.
   If 2+ consecutive tokens that are each in the vocative case appear on
   different lines, that is a split vocative unit — always MALFORMED.
 
 Layer 1 break-legality row 13.
 
-Note: R7 is narrower than R18 (Layer 3).  R18 asks whether a vocative should
-get its own line or merge appositively.  R7 asks only: if a vocative unit
+Note: GNT-R7 is narrower than GNT-R18 (Layer 3).  GNT-R18 asks whether a vocative should
+get its own line or merge appositively.  GNT-R7 asks only: if a vocative unit
 spans multiple words, are all of them on the same line?
 
 Edge case: one-token vocative (e.g. Σίμων in Σίμων Ἰωάννου where Ἰωάννου is
 genitive) — only one token is Voc, so no multi-word vocative unit exists in
-morphological terms.  R7 does not flag.  R18 / editorial judgment covers
+morphological terms.  GNT-R7 does not flag.  GNT-R18 / editorial judgment covers
 whether the genitive modifier should join the vocative on the same line.
 
 Stacked-parallel filter (canon §3.9):
-  When multiple consecutive vocative tokens ARE split across lines, R7 should
+  When multiple consecutive vocative tokens ARE split across lines, GNT-R7 should
   only fire if they form ONE indivisible vocative unit (head + appositive
   modifier).  If they are stacked parallel vocatives — each with its own head
   structure, addressing the same person separately — each deserves its own line
-  per canon §3.9 and R7 must NOT fire.
+  per canon §3.9 and GNT-R7 must NOT fire.
 
   Heuristic A — attributive modifier on the vocative's line:
     If any line in the run has attributive modifier tokens alongside its voc
@@ -29,10 +29,10 @@ Stacked-parallel filter (canon §3.9):
     line is already a complete modified address phrase — the run is stacked.
     Verbs, conjunctions, and other clause-continuation tokens do NOT count.
 
-  True multi-word unit signature (R7 fires):
+  True multi-word unit signature (GNT-R7 fires):
     Ἄνδρες Ἰσραηλῖται pattern: both voc tokens are bare (no attributive
     modifiers on either line), together naming one referent as head + appositive.
-    Heuristic A does not fire, so R7 correctly flags the split.
+    Heuristic A does not fire, so GNT-R7 correctly flags the split.
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R7"
+RULE_ID = "GNT-R7"
 ERROR_CLASS = "MALFORMED"
 
 BOOKS: list[str] = [
@@ -184,7 +184,7 @@ def _is_stacked_parallel(
       - Vocative tokens on different lines (the violation pattern)
       - NO attributive modifier tokens on either of those lines
       - The two vocative words together name one referent (head + appositive voc)
-      So Heuristic A does not fire and R7 correctly flags the split.
+      So Heuristic A does not fire and GNT-R7 correctly flags the split.
     """
     # Group the run's vocative tokens by line
     lines_in_run: dict[int, list[tuple[Token, str, str]]] = {}
@@ -205,7 +205,7 @@ def _is_stacked_parallel(
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R7 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R7 violations in this chapter."""
     macula = load_macula_chapter(book, chapter)
     v4 = load_v4_editorial(book, chapter)
     tokens = map_tokens_to_lines(v4, macula)
@@ -278,9 +278,9 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     """Render candidates as a grouped markdown report."""
     if not all_candidates:
-        return "## R7 violations\n\nNo violations found.\n"
+        return "## GNT-R7 violations\n\nNo violations found.\n"
 
-    lines = ["## R7 violations\n"]
+    lines = ["## GNT-R7 violations\n"]
     current_book = None
     for c in all_candidates:
         book_label = getattr(c, "book", "")
@@ -299,7 +299,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R7 validator: multi-word vocative units must not be split across lines."
+        description="GNT-R7 validator: multi-word vocative units must not be split across lines."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'mark')")
     parser.add_argument(
@@ -331,7 +331,7 @@ def main() -> None:
                 break
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R7] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R7] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -340,7 +340,7 @@ def main() -> None:
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R7] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R7] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

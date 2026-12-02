@@ -1,7 +1,7 @@
 """
-check_m4_gnt_1_subject_orphan.py — Layer 3 validator for M4-GNT-1 (canon §3.18).
+check_m4_gnt_1_subject_orphan.py — Layer 3 validator for GNT-M4-1 (canon §3.18).
 
-M4-GNT-1: Subject-Orphan Predicate Completion (Greek Instantiation)
+GNT-M4-1: Subject-Orphan Predicate Completion (Greek Instantiation)
 
 When a v1.5/grk line whose content is a subject NP (closed-list-eligible
 shape) terminates in `,' or `·`, AND the immediately-next line is a bare finite
@@ -15,7 +15,7 @@ Five Greek-specific exclusions (G1–G5):
   G1: Attributive participle on line B (modifier of NP on line A) → STAY-SPLIT
   G2: Verbless nominal-sentence line A (predicate NP/ADJ; complete by ellipsis)
       → STAY-SPLIT
-  G3: Periphrastic-construction line B (R5 governs) → STAY-SPLIT
+  G3: Periphrastic-construction line B (GNT-R5 governs) → STAY-SPLIT
   G4: Doxological vocative-NP + infinitival-complement → STAY-SPLIT
   G5: Line A has only participial verbs → eligible despite a_verb heuristic
 
@@ -50,7 +50,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "M4-GNT-1"
+RULE_ID = "GNT-M4-1"
 ERROR_CLASS = "DEVIATION"  # Layer 3 editorial rule
 
 LENGTH_BACKSTOP = 130  # chars in merged line; backstop → LONG-REVIEW
@@ -181,7 +181,7 @@ def _is_connective_lead(line: str) -> bool:
 
 def _is_bare_vocative_line(line: str) -> bool:
     """Rough check: line is a single-word vocative address (like `ἀδελφοί,`).
-    These are R7 territory; M4-GNT-1 does NOT fire on purely-vocative line A.
+    These are GNT-R7 territory; GNT-M4-1 does NOT fire on purely-vocative line A.
     We use length heuristic: ≤2 tokens and no other content marker.
     The Stage 2 morphological check confirms.
     """
@@ -250,7 +250,7 @@ def _line_b_periphrastic(morph_tokens_b: list[tuple], morph_tokens_a: list[tuple
     """G3: True if line B looks like the copula of a periphrastic construction.
 
     Heuristic: line B contains a copula lemma (εἰμί) AND line A ends with a
-    participle form → periphrastic. R5 governs; M4-GNT-1 does not fire.
+    participle form → periphrastic. GNT-R5 governs; GNT-M4-1 does not fire.
     """
     b_has_copula = any(t[3] in _PERIPHRASTIC_LEMMAS for t in morph_tokens_b)
     a_ends_with_participle = bool(morph_tokens_a) and _is_participle(
@@ -277,7 +277,7 @@ def _has_any_speech_verb(morph_tokens: list[tuple]) -> bool:
 
     Lines like `λέγων αὐτοῖς·` or `προσευχόμενος καὶ λέγων·` are
     speech-intro tags, not subject NPs. The presence of λέγω / φημί /
-    εἶπον on line A disqualifies M4-GNT-1 firing.
+    εἶπον on line A disqualifies GNT-M4-1 firing.
     """
     return any(t[3] in _SPEECH_LEMMAS for t in morph_tokens if t[1].startswith("V"))
 
@@ -289,7 +289,7 @@ def _has_unanchored_nom_participle(morph_tokens: list[tuple]) -> bool:
     participle — a genuine subject NP (e.g., `Ὁ καταλύων τὸν ναόν`).
     A nominative participle WITHOUT a preceding article is a circumstantial
     participle — a full adverbial clause (e.g., `λαβὼν τοὺς ἄρτους,`).
-    Circumstantial participles on line A = complete clauses; M4-GNT-1 cannot fire.
+    Circumstantial participles on line A = complete clauses; GNT-M4-1 cannot fire.
 
     parsing[3] == 'P' (participle), parsing[4] == 'N' (nominative case).
     """
@@ -330,7 +330,7 @@ def _has_genitive_participle(morph_tokens: list[tuple]) -> bool:
 
     A genitive participle (parsing[3]=='P', parsing[4]=='G') on line A signals
     a genitive absolute construction — a complete adverbial clause in its own
-    right. M4-GNT-1 does NOT fire on genitive absolute line A.
+    right. GNT-M4-1 does NOT fire on genitive absolute line A.
     (Complements G3's periphrastic check with a dedicated gen-abs check.)
     """
     return any(
@@ -353,7 +353,7 @@ def _line_b_starts_with_relative(morph_tokens: list[tuple]) -> bool:
 # ─── Chapter-level checker ────────────────────────────────────────────────────
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return M4-GNT-1 candidates for one chapter.
+    """Return GNT-M4-1 candidates for one chapter.
 
     Implements the check_book_chapter(book, chapter) -> List[Candidate] contract
     shared across colometry 5-machinery/validators.
@@ -398,7 +398,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
             if _is_connective_lead(line_b):
                 continue
 
-            # Bare-single-token vocative on line A: R7 governs
+            # Bare-single-token vocative on line A: GNT-R7 governs
             if _is_bare_vocative_line(line_a):
                 continue
 
@@ -438,7 +438,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                     stage2_reason = "G2-verbless-nominal-line-A"
                     continue
 
-                # G3: periphrastic construction (R5 governs) → STAY-SPLIT
+                # G3: periphrastic construction (GNT-R5 governs) → STAY-SPLIT
                 if morph_a and morph_b and _line_b_periphrastic(morph_b, morph_a):
                     stage2_reason = "G3-periphrastic"
                     continue
@@ -503,13 +503,13 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
             if len(merged) > LENGTH_BACKSTOP:
                 tag = "REVIEW-REQUIRED"
                 rationale = (
-                    f"M4-GNT-1 surface match but merged length {len(merged)} "
+                    f"GNT-M4-1 surface match but merged length {len(merged)} "
                     f"> {LENGTH_BACKSTOP}: editorial review required."
                 )
             elif stage2_available and stage2_pass:
                 tag = "STRONG-MERGE-CANDIDATE"
                 rationale = (
-                    "M4-GNT-1: subject NP on line A (ends `,`/`·`) + "
+                    "GNT-M4-1: subject NP on line A (ends `,`/`·`) + "
                     "bare finite predicate on line B. Stage 1+2 pass."
                 )
             elif stage2_available:
@@ -517,14 +517,14 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                 # this path means morph data present but partial match
                 tag = "REVIEW-REQUIRED"
                 rationale = (
-                    f"M4-GNT-1: Stage 1 pass, Stage 2 inconclusive "
+                    f"GNT-M4-1: Stage 1 pass, Stage 2 inconclusive "
                     f"[{stage2_reason}]. Manual review."
                 )
             else:
                 # No morph data: surface-only result
                 tag = "REVIEW-REQUIRED"
                 rationale = (
-                    "M4-GNT-1: Stage 1 surface match, no MorphGNT data "
+                    "GNT-M4-1: Stage 1 surface match, no MorphGNT data "
                     "for Stage 2 confirmation. Manual review."
                 )
 
@@ -585,7 +585,7 @@ def main() -> None:
 
     out_lines = [
         "=" * 72,
-        f"M4-GNT-1 (Subject-Orphan Predicate Completion) — {RULE_ID}",
+        f"GNT-M4-1 (Subject-Orphan Predicate Completion) — {RULE_ID}",
         "=" * 72,
         f"Total candidates: {len(all_candidates)}",
         f"  STRONG-MERGE-CANDIDATE : {len(strong)}",

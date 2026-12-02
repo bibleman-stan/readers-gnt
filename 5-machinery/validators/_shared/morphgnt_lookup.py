@@ -6,7 +6,7 @@ a given Greek word has a verbal element (finite verb, participle,
 or infinitive).
 
 Used by 5-machinery/validators/common.py as the morphological backend for the
-production validator suite (R2–R7, R11, R18, R19, etc.). Originally
+production validator suite (GNT-R2–GNT-R7, GNT-R11, GNT-R18, GNT-R19, etc.). Originally
 written for the now-archived v3_colometry.py verbless-line merge pass.
 """
 

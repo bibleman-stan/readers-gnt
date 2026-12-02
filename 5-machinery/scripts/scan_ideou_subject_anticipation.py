@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-scan_ideou_subject_anticipation.py — find v1.5/grk lines matching the R1+M4
+scan_ideou_subject_anticipation.py — find v1.5/grk lines matching the GNT-R1+M4
 violation pattern Stan called out 2026-05-13 on Matt 2:1.
 
 Pattern (mechanical):
@@ -10,8 +10,8 @@ Pattern (mechanical):
   starts with a finite verb (no leading connective) and has no independent
   nominative subject NP on it (its subject is the line-A NP).
 
-This is the R1 No-Anchor + M4-GNT-1 subject-orphan pattern that the historical
-sweeps missed because R1's "substantive head" heuristic was too lax (it only
+This is the GNT-R1 No-Anchor + GNT-M4-1 subject-orphan pattern that the historical
+sweeps missed because GNT-R1's "substantive head" heuristic was too lax (it only
 filtered noun lines CONTINUING a prior predicate, not noun lines ANTICIPATING
 a following predicate).
 

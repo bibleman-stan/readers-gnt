@@ -1,7 +1,7 @@
 """
-check_r25_hoste_consecutive_result.py — Layer 3 validator for Rule R25 (canon §3.14a).
+check_r25_hoste_consecutive_result.py — Layer 3 validator for Rule GNT-R25 (canon §3.14a).
 
-R25 ὥστε Short-Consecutive-Result Binding:
+GNT-R25 ὥστε Short-Consecutive-Result Binding:
   When a ὥστε-clause expresses the direct result of the preceding action AND meets
   all three conditions, the ὥστε-clause merges onto the same line as its matrix:
     1. ≤8 words (counting ὥστε itself)
@@ -39,7 +39,7 @@ from validators.common import (
     strip_punctuation,
 )
 
-RULE_ID = "R25"
+RULE_ID = "GNT-R25"
 ERROR_CLASS = "MERGE"  # Layer 3 editorial — merge candidate
 
 # ─── Book slug table ──────────────────────────────────────────────────────────
@@ -175,7 +175,7 @@ def _is_likely_illative(tokens_after_hoste: list[str]) -> bool:
 # ─── Chapter-level checker ────────────────────────────────────────────────────
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return R25 candidates for one chapter."""
+    """Return GNT-R25 candidates for one chapter."""
     # Locate the chapter file
     chapter_path: str | None = None
     for slug, ch_num, fp in iter_v4_chapters():
@@ -227,7 +227,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                         tag="SPLIT-MAINTAINED",
                         error_class=ERROR_CLASS,
                         rationale=(
-                            "R25 illative-hoste (known): ὥστε functions as inferential "
+                            "GNT-R25 illative-hoste (known): ὥστε functions as inferential "
                             "conjunction ('therefore'), not consecutive-result. "
                             "Split is correct per canon §3.14a exclusion."
                         ),
@@ -251,7 +251,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                         tag="SPLIT-MAINTAINED",
                         error_class=ERROR_CLASS,
                         rationale=(
-                            "R25 illative-hoste (heuristic): surface markers suggest "
+                            "GNT-R25 illative-hoste (heuristic): surface markers suggest "
                             "ὥστε is inferential ('therefore'), not consecutive-result. "
                             "Verify manually; split is presumed correct."
                         ),
@@ -271,7 +271,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                         tag="REVIEW-REQUIRED",
                         error_class=ERROR_CLASS,
                         rationale=(
-                            "R25 cross-verse-defer: ὥστε is verse-initial (idx=0); "
+                            "GNT-R25 cross-verse-defer: ὥστε is verse-initial (idx=0); "
                             "matrix clause lives in the prior verse. "
                             "Requires §3.17 cross-verse merge procedure — Phase C."
                         ),
@@ -289,7 +289,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                         tag="SPLIT-MAINTAINED",
                         error_class=ERROR_CLASS,
                         rationale=(
-                            f"R25 word-count-exceeded: {word_count} words > 8-word threshold. "
+                            f"GNT-R25 word-count-exceeded: {word_count} words > 8-word threshold. "
                             "Phase B territory — Phase A limit is ≤8 words. Split is correct."
                         ),
                     )
@@ -308,7 +308,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                     tag="STRONG-MERGE-CANDIDATE",
                     error_class=ERROR_CLASS,
                     rationale=(
-                        f"R25: ὥστε-clause ({word_count} word(s) ≤ 8) on its own line — "
+                        f"GNT-R25: ὥστε-clause ({word_count} word(s) ≤ 8) on its own line — "
                         "merge onto preceding matrix line if subject is co-referential "
                         "and no camera shift (canon §3.14a, conditions 2-3)."
                     ),
@@ -325,7 +325,7 @@ def _format_report(all_candidates: List[Candidate]) -> str:
     split = [c for c in all_candidates if c.tag == "SPLIT-MAINTAINED"]
     review = [c for c in all_candidates if c.tag == "REVIEW-REQUIRED"]
 
-    lines = ["## R25 ὥστε consecutive-result candidates\n"]
+    lines = ["## GNT-R25 ὥστε consecutive-result candidates\n"]
     lines.append(
         f"Summary: {len(strong)} STRONG-MERGE-CANDIDATE  |  "
         f"{len(split)} SPLIT-MAINTAINED  |  "
@@ -367,7 +367,7 @@ def _format_report(all_candidates: List[Candidate]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "R25 validator: ὥστε short-consecutive-result binding. "
+            "GNT-R25 validator: ὥστε short-consecutive-result binding. "
             "Flags ὥστε-initial lines that should merge onto their matrix."
         )
     )
@@ -394,7 +394,7 @@ def main() -> None:
                 break  # chapter doesn't exist — move on
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R25] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R25] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -406,13 +406,13 @@ def main() -> None:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
         sys.stderr.write(
-            f"[R25] Report written to {args.output} "
+            f"[GNT-R25] Report written to {args.output} "
             f"({len(all_candidates)} candidates)\n"
         )
     else:
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
         print(report)
-        print(f"[R25] Total: {len(all_candidates)} candidate(s)")
+        print(f"[GNT-R25] Total: {len(all_candidates)} candidate(s)")
 
 
 if __name__ == "__main__":

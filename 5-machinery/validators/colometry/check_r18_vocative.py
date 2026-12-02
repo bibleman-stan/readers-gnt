@@ -1,7 +1,7 @@
 """
-check_r18_vocative.py — Layer 3 validator for Rule R18 (canon §3.9).
+check_r18_vocative.py — Layer 3 validator for Rule GNT-R18 (canon §3.9).
 
-R18 three-way refined treatment (criterion: same-line 2p-element absence;
+GNT-R18 three-way refined treatment (criterion: same-line 2p-element absence;
 position language in informal descriptions is detection shorthand for the
 underlying grammatical condition, not a positive break warrant — see canon §1
 Step 0 item 3 and the 2026-04-29 (later³) §10 entry):
@@ -38,7 +38,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R18"
+RULE_ID = "GNT-R18"
 ERROR_CLASS = "DEVIATION"   # Layer 3 editorial
 
 # ─── Book slug table (matches v1.5/grk dir names) ────────────────────────
@@ -65,18 +65,18 @@ _FRAME_LEMMAS: frozenset[str] = frozenset({
 
 # ─── R7-yield helpers (canon Pairwise Precedence Catalogue) ────────────────
 #
-# Per canon §3 catalogue: when R7 (Layer 1 multi-word vocative units
-# indivisible) governs a span, R18 must defer. The case: a multi-word
-# vocative is split across two lines (R7 MALFORMED). On the line-2
-# fragment, R18's signature can fire (vocative + non-2p finite verb,
-# no 2p element on line 2) — but the right fix is to re-merge per R7,
-# not to split-fix per R18. R18 should yield to R7's pending re-merge.
+# Per canon §3 catalogue: when GNT-R7 (Layer 1 multi-word vocative units
+# indivisible) governs a span, GNT-R18 must defer. The case: a multi-word
+# vocative is split across two lines (GNT-R7 MALFORMED). On the line-2
+# fragment, GNT-R18's signature can fire (vocative + non-2p finite verb,
+# no 2p element on line 2) — but the right fix is to re-merge per GNT-R7,
+# not to split-fix per GNT-R18. GNT-R18 should yield to GNT-R7's pending re-merge.
 #
 # Detection: a vocative on the CURRENT line is part of an R7-eligible
 # multi-word unit if the IMMEDIATELY PREVIOUS line's last non-punctuation
 # token was also a vocative AND no clause-boundary intervenes. Existing
 # `prev_line_starts_with_voc` handles the stacked-parallel case (canon
-# §3.9); this extension covers the cross-line split case (R7 territory).
+# §3.9); this extension covers the cross-line split case (GNT-R7 territory).
 
 def _prev_line_ends_with_voc(
     prev_line_text: str | None,
@@ -86,7 +86,7 @@ def _prev_line_ends_with_voc(
 
     Used as R7-yield: a vocative continuation on this line whose
     immediate prior line ended with another vocative is part of a
-    multi-word voc unit R7 governs. R18 defers in that case.
+    multi-word voc unit GNT-R7 governs. GNT-R18 defers in that case.
     """
     if not prev_line_text or not prev_line_words:
         return False
@@ -166,7 +166,7 @@ def _has_discourse_frame_prefix(text: str, words: list[tuple]) -> bool:
 # ─── Chapter-level checker ────────────────────────────────────────────────────
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return R18 DEVIATION candidates for one chapter."""
+    """Return GNT-R18 DEVIATION candidates for one chapter."""
     morph = _get_morph(book)
 
     # Locate the chapter file via iter_v4_chapters
@@ -188,7 +188,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
     # token was a vocative (canon §3.9 boundary: τεκνία / πατέρες / νεανίσκοι).
     prev_line_starts_with_voc: bool = False
     # R7-yield tracking: True if the previous line's LAST token was a vocative
-    # (multi-word voc unit potentially split across lines — R7 territory).
+    # (multi-word voc unit potentially split across lines — GNT-R7 territory).
     prev_line_ends_with_voc: bool = False
     prev_line_text: str | None = None
     prev_line_words: list[tuple] | None = None
@@ -225,9 +225,9 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                 #           vocative, this line is part of an address stack; do not flag.
                 # Guard 3 (R7-yield): if prior line ENDED with a vocative AND this
                 #           line STARTS with a vocative, the two-token span is a
-                #           multi-word voc unit R7 governs (Layer 1, Tier 1 per canon
-                #           Pairwise Precedence Catalogue). R18 defers; R7's re-merge
-                #           will eliminate the apparent R18 violation.
+                #           multi-word voc unit GNT-R7 governs (Layer 1, Tier 1 per canon
+                #           Pairwise Precedence Catalogue). GNT-R18 defers; GNT-R7's re-merge
+                #           will eliminate the apparent GNT-R18 violation.
                 line_first_is_voc_now = (bool(vocs) and bool(line.split())
                     and strip_punctuation(line.split()[0]) in {w for w, _ in vocs})
                 r7_yield = prev_line_ends_with_voc and line_first_is_voc_now
@@ -248,7 +248,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                             tag="STRONG-SPLIT",
                             error_class=ERROR_CLASS,
                             rationale=(
-                                f"R18 default violated: vocative [{voc_str}] shares line "
+                                f"GNT-R18 default violated: vocative [{voc_str}] shares line "
                                 f"with non-2p finite verb [{fin_str}] but has no 2p element "
                                 f"(verb or pronoun) that would justify subject-appositive or "
                                 f"object-appositive merge (canon §3.9)."
@@ -269,9 +269,9 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 
 def _format_report(all_candidates: List[Candidate]) -> str:
     if not all_candidates:
-        return "## R18 vocative candidates\n\nNo violations found.\n"
+        return "## GNT-R18 vocative candidates\n\nNo violations found.\n"
     lines = [
-        "## R18 vocative candidates\n",
+        "## GNT-R18 vocative candidates\n",
         f"{len(all_candidates)} STRONG-SPLIT candidate(s) — vocative + non-2p verb, no 2p element:\n",
     ]
     for c in all_candidates:
@@ -286,7 +286,7 @@ def _format_report(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R18 validator: vocative must own its line unless appositive merge applies."
+        description="GNT-R18 validator: vocative must own its line unless appositive merge applies."
     )
     parser.add_argument("--book", help="Restrict to one book slug (e.g. 'mark', '1cor')")
     parser.add_argument(
@@ -311,7 +311,7 @@ def main() -> None:
                 break  # chapter doesn't exist — move on
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R18] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R18] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -322,10 +322,10 @@ def main() -> None:
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R18] Report written to {args.output} ({len(all_candidates)} candidates)")
+        print(f"[GNT-R18] Report written to {args.output} ({len(all_candidates)} candidates)")
     else:
         print(report)
-        print(f"[R18] Total: {len(all_candidates)} candidate(s)")
+        print(f"[GNT-R18] Total: {len(all_candidates)} candidate(s)")
 
 
 if __name__ == "__main__":

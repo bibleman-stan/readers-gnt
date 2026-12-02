@@ -50,7 +50,7 @@ REPORT_PATH = REPO_ROOT / "5-machinery/validators" / ".canon-alignment.md"
 
 RULES: list[dict] = [
     {
-        "rule_id": "R1",
+        "rule_id": "GNT-R1",
         "name": "No-anchor rule",
         "rule_type": "Mechanical",
         "validator": "5-machinery/scripts/scan_no_anchor_lines.py",  # scanner, not colometry/
@@ -61,7 +61,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/scripts/scan_no_anchor_lines.py (scanner)",
     },
     {
-        "rule_id": "R2",
+        "rule_id": "GNT-R2",
         "name": "Never dangle a conjunction",
         "rule_type": "Layer 1",
         "validator": "5-machinery/validators/syntax/check_r2_no_dangle_conjunction.py",
@@ -72,7 +72,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/syntax/check_r2_no_dangle_conjunction.py",
     },
     {
-        "rule_id": "R3",
+        "rule_id": "GNT-R3",
         "name": "Never end on article",
         "rule_type": "Layer 1",
         "validator": "5-machinery/validators/syntax/check_r3_no_line_end_article.py",
@@ -83,7 +83,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/syntax/check_r3_no_line_end_article.py",
     },
     {
-        "rule_id": "R4",
+        "rule_id": "GNT-R4",
         "name": "Never split negation from negated",
         "rule_type": "Layer 1",
         "validator": "5-machinery/validators/syntax/check_r4_no_split_negation.py",
@@ -94,7 +94,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/syntax/check_r4_no_split_negation.py",
     },
     {
-        "rule_id": "R5",
+        "rule_id": "GNT-R5",
         "name": "Never split periphrastic construction",
         "rule_type": "Layer 1",
         "validator": "5-machinery/validators/syntax/check_r5_periphrastic.py",
@@ -105,7 +105,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/syntax/check_r5_periphrastic.py",
     },
     {
-        "rule_id": "R6",
+        "rule_id": "GNT-R6",
         "name": "Fixed phrases stay together",
         "rule_type": "Layer 1",
         "validator": "5-machinery/validators/syntax/check_r6_fixed_phrases.py",
@@ -116,7 +116,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/syntax/check_r6_fixed_phrases.py",
     },
     {
-        "rule_id": "R7",
+        "rule_id": "GNT-R7",
         "name": "Vocative units indivisible",
         "rule_type": "Layer 1",
         "validator": "5-machinery/validators/syntax/check_r7_vocative_units.py",
@@ -127,7 +127,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/syntax/check_r7_vocative_units.py",
     },
     {
-        "rule_id": "R8",
+        "rule_id": "GNT-R8",
         "name": "Framing devices attach",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/syntax/check_r8_framing_devices.py",
@@ -138,7 +138,7 @@ RULES: list[dict] = [
         "notes": "Closed list: ἰδού, διό, οὖν, νυν δέ, ἀλλά, γάρ, πλήν, τοιγαροῦν",
     },
     {
-        "rule_id": "R9",
+        "rule_id": "GNT-R9",
         "name": "Subordinate clause introduction breaks",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/syntax/check_r9_subordinate_clause.py",
@@ -149,7 +149,7 @@ RULES: list[dict] = [
         "notes": "Closed list: ἵνα, ὥστε, ὅτι, διότι, ὅταν, ὅτε, εἰ, ἐάν, καθώς, μήποτε",
     },
     {
-        "rule_id": "R10",
+        "rule_id": "GNT-R10",
         "name": "Complementizer hoti — cognition vs. speech",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r10_hoti_complementizer.py",
@@ -160,7 +160,7 @@ RULES: list[dict] = [
         "notes": "Lemma-class lookup via MorphGNT. Cognition merges; declaration splits.",
     },
     {
-        "rule_id": "R11",
+        "rule_id": "GNT-R11",
         "name": "Direct speech introduction",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r11_speech_intro.py",
@@ -172,7 +172,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/colometry/check_r11_speech_intro.py",
     },
     {
-        "rule_id": "R28-ext",
+        "rule_id": "GNT-R28-ext",
         "name": "Speech-act announcement after adverbial frame (split)",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r28_speech_act_frame.py",
@@ -184,7 +184,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/colometry/check_r28_speech_act_frame.py",
     },
     {
-        "rule_id": "R12",
+        "rule_id": "GNT-R12",
         "name": "Parallel stacking (if atomic)",
         "rule_type": "Editorial",
         "validator": None,
@@ -195,7 +195,7 @@ RULES: list[dict] = [
         "notes": "*(judgment-required; no auto-validator)*",
     },
     {
-        "rule_id": "R13",
+        "rule_id": "GNT-R13",
         "name": "Correlative pair treatment",
         "rule_type": "Editorial",
         "validator": None,
@@ -206,7 +206,7 @@ RULES: list[dict] = [
         "notes": "*(judgment-required; no auto-validator)*",
     },
     {
-        "rule_id": "R14",
+        "rule_id": "GNT-R14",
         "name": "Men/de contrast stacking",
         "rule_type": "Editorial",
         "validator": None,
@@ -217,7 +217,7 @@ RULES: list[dict] = [
         "notes": "*(judgment-required; no auto-validator)*",
     },
     {
-        "rule_id": "R17",
+        "rule_id": "GNT-R17",
         "name": "De-contrast overbreak",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r17_de_contrast_overbreak.py",
@@ -228,7 +228,7 @@ RULES: list[dict] = [
         "notes": "Surface-pattern: comma + article/head + δέ.",
     },
     {
-        "rule_id": "R18",
+        "rule_id": "GNT-R18",
         "name": "Vocative rule (three-way refined)",
         "rule_type": "Editorial",
         "validator": "5-machinery/validators/colometry/check_r18_vocative.py",
@@ -241,7 +241,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/colometry/check_r18_vocative.py",
     },
     {
-        "rule_id": "R18a-GNT",
+        "rule_id": "GNT-R18a",
         "name": "Patriarch-deity-triad indivisibility",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r18a_patriarch_triad.py",
@@ -253,7 +253,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/colometry/check_r18a_patriarch_triad.py",
     },
     {
-        "rule_id": "R19",
+        "rule_id": "GNT-R19",
         "name": "Genitive absolute always own line",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r19_genabs.py",
@@ -266,7 +266,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/colometry/check_r19_genabs.py",
     },
     {
-        "rule_id": "R20",
+        "rule_id": "GNT-R20",
         "name": "Participial phrase test (refined)",
         "rule_type": "Editorial",
         "validator": "5-machinery/scripts/scan_line_ending_participles.py",
@@ -277,7 +277,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/scripts/scan_line_ending_participles.py *(scanner only)*",
     },
     {
-        "rule_id": "R22",
+        "rule_id": "GNT-R22",
         "name": "Orphaned adverbial completion",
         "rule_type": "Editorial",
         "validator": None,
@@ -288,7 +288,7 @@ RULES: list[dict] = [
         "notes": "*(judgment-required; no auto-validator)*",
     },
     {
-        "rule_id": "R23",
+        "rule_id": "GNT-R23",
         "name": "Dative subject of infinitive",
         "rule_type": "Mechanical",
         "validator": "5-machinery/scripts/scan_r23_dative_infinitive.py",
@@ -299,7 +299,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/scripts/scan_r23_dative_infinitive.py *(scanner only)*",
     },
     {
-        "rule_id": "R24",
+        "rule_id": "GNT-R24",
         "name": "Qualifying phrases: escalation vs. restriction",
         "rule_type": "Editorial",
         "validator": None,
@@ -310,7 +310,7 @@ RULES: list[dict] = [
         "notes": "*(judgment-required; no auto-validator)*",
     },
     {
-        "rule_id": "R25",
+        "rule_id": "GNT-R25",
         "name": "ὥστε short-consecutive-result binding",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_r25_hoste_consecutive_result.py",
@@ -327,7 +327,7 @@ RULES: list[dict] = [
         "notes": "5-machinery/validators/colometry/check_r25_hoste_consecutive_result.py",
     },
     {
-        "rule_id": "R27",
+        "rule_id": "GNT-R27",
         "name": "Authorial style principle (uniform criteria)",
         "rule_type": "Principle",
         "validator": None,
@@ -338,7 +338,7 @@ RULES: list[dict] = [
         "notes": "*(principle, not a per-line rule)*",
     },
     {
-        "rule_id": "R28",
+        "rule_id": "GNT-R28",
         "name": "Textual asymmetry overrides editorial symmetry",
         "rule_type": "Principle",
         "validator": None,
@@ -349,7 +349,7 @@ RULES: list[dict] = [
         "notes": "*(principle, not a per-line rule)*",
     },
     {
-        "rule_id": "M4-GNT-1",
+        "rule_id": "GNT-M4-1",
         "name": "Subject-orphan predicate completion (Greek instantiation)",
         "rule_type": "Mechanical",
         "validator": "5-machinery/validators/colometry/check_m4_gnt_1_subject_orphan.py",

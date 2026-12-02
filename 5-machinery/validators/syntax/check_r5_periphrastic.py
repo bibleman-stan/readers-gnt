@@ -1,7 +1,7 @@
 """
-check_r5_periphrastic.py — Layer 1 validator for Rule R5.
+check_r5_periphrastic.py — Layer 1 validator for Rule GNT-R5.
 
-R5: Never split periphrastic constructions.
+GNT-R5: Never split periphrastic constructions.
   A periphrastic verb is a single verbal unit (auxiliary + non-finite head).
   Splitting the pair across lines is always MALFORMED.
 
@@ -29,7 +29,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R5"
+RULE_ID = "GNT-R5"
 ERROR_CLASS = "MALFORMED"
 
 BOOKS: list[str] = [
@@ -88,7 +88,7 @@ _CONSTRUCTIONS = [
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R5 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R5 violations in this chapter."""
     macula = load_macula_chapter(book, chapter)
     v4 = load_v4_editorial(book, chapter)
     tokens = map_tokens_to_lines(v4, macula)
@@ -131,8 +131,8 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     if not all_candidates:
-        return "## R5 violations\n\nNo violations found.\n"
-    lines = ["## R5 violations\n"]
+        return "## GNT-R5 violations\n\nNo violations found.\n"
+    lines = ["## GNT-R5 violations\n"]
     current_book = None
     for c in all_candidates:
         book_label = getattr(c, "book", "")
@@ -151,7 +151,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R5 validator: no split periphrastic constructions."
+        description="GNT-R5 validator: no split periphrastic constructions."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'mark')")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -180,13 +180,13 @@ def main() -> None:
             except FileNotFoundError:
                 break
             except Exception as exc:  # noqa: BLE001
-                print(f"[R5] WARNING: {book} ch.{ch} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R5] WARNING: {book} ch.{ch} skipped — {exc}", file=sys.stderr)
 
     report = _format_markdown(all_candidates)
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R5] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R5] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

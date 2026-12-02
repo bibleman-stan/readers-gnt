@@ -1,7 +1,7 @@
 """
-check_r2_no_dangle_conjunction.py — Layer 1 validator for Rule R2.
+check_r2_no_dangle_conjunction.py — Layer 1 validator for Rule GNT-R2.
 
-R2: Never dangle a conjunction at line end.
+GNT-R2: Never dangle a conjunction at line end.
   (a) A line must not END on a coordinating conjunction (CCONJ).
   (b) A line must not START on a postpositive enclitic.
 
@@ -25,7 +25,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R2"
+RULE_ID = "GNT-R2"
 ERROR_CLASS = "MALFORMED"
 
 # Coordinating conjunctions that must not trail a line.
@@ -50,7 +50,7 @@ BOOKS: list[str] = [
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R2 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R2 violations in this chapter."""
     macula = load_macula_chapter(book, chapter)
     v4 = load_v4_editorial(book, chapter)
     tokens = map_tokens_to_lines(v4, macula)
@@ -124,9 +124,9 @@ def _build_context(v4, line_index: int) -> str:
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     """Render candidates as a grouped markdown report."""
     if not all_candidates:
-        return "## R2 violations\n\nNo violations found.\n"
+        return "## GNT-R2 violations\n\nNo violations found.\n"
 
-    lines = ["## R2 violations\n"]
+    lines = ["## GNT-R2 violations\n"]
     current_book = None
     for c in all_candidates:
         book_label = getattr(c, "book", "")
@@ -145,7 +145,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R2 validator: no dangling conjunctions at line end or start."
+        description="GNT-R2 validator: no dangling conjunctions at line end or start."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'mark')")
     parser.add_argument(
@@ -180,7 +180,7 @@ def main() -> None:
                 break  # chapter doesn't exist — move on to next book
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R2] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R2] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -189,7 +189,7 @@ def main() -> None:
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R2] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R2] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

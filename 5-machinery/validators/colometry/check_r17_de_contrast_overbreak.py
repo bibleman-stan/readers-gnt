@@ -1,7 +1,7 @@
 """
-check_r17_de_contrast_overbreak.py — Layer 3 validator for Rule R17.
+check_r17_de_contrast_overbreak.py — Layer 3 validator for Rule GNT-R17.
 
-R17 (canon §3.8): De-contrast overbreak.
+GNT-R17 (canon §3.8): De-contrast overbreak.
 
 When two distinct clauses with a δέ pivot appear on ONE line — recognizable by
 a comma before `ὁ δέ / ἡ δέ / τὸ δέ / οἱ δέ / μεσον δέ / νυνὶ δέ` — split
@@ -45,7 +45,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R17"
+RULE_ID = "GNT-R17"
 ERROR_CLASS = "DEVIATION"
 
 # Article forms that head the δέ pivot (NFC-stripped surface forms).
@@ -115,7 +115,7 @@ def _has_finite_verb_after_pivot(tokens: list, pivot_idx: int) -> bool:
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R17 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R17 violations in this chapter."""
     v4 = load_v4_editorial(book, chapter)
     candidates: List[Candidate] = []
 
@@ -169,7 +169,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                     tag="STRONG-SPLIT",
                     error_class=ERROR_CLASS,
                     rationale=(
-                        f"R17: δέ pivot '{pivot_text}' preceded by comma on same line — "
+                        f"GNT-R17: δέ pivot '{pivot_text}' preceded by comma on same line — "
                         f"split at δέ (two distinct clauses merged)"
                     ),
                     context=context,
@@ -207,8 +207,8 @@ def _build_context(v4_lines: list, line_index: int) -> str:
 
 def _format_report(candidates: List[Candidate]) -> str:
     if not candidates:
-        return "## R17 de-contrast-overbreak\n\nNo violations found.\n"
-    lines = [f"## R17 de-contrast-overbreak — {len(candidates)} violation(s)\n"]
+        return "## GNT-R17 de-contrast-overbreak\n\nNo violations found.\n"
+    lines = [f"## GNT-R17 de-contrast-overbreak — {len(candidates)} violation(s)\n"]
     for c in candidates:
         lines.append(
             f"- **{c.verse_ref}** (line {c.line_index}) [{c.tag}]\n"
@@ -222,7 +222,7 @@ def _format_report(candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R17 validator: de-contrast overbreak — comma before δέ pivot."
+        description="GNT-R17 validator: de-contrast overbreak — comma before δέ pivot."
     )
     parser.add_argument("--book", help="Restrict to one book slug (e.g. 'mark')")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -245,7 +245,7 @@ def main() -> None:
             except FileNotFoundError:
                 break
             except Exception as exc:
-                print(f"[R17] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R17] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
                 ch += 1
                 if ch > 200:
                     break
@@ -254,16 +254,16 @@ def main() -> None:
             try:
                 all_candidates.extend(check_book_chapter(slug, chapter_num))
             except Exception as exc:
-                print(f"[R17] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R17] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
 
     report = _format_report(all_candidates)
-    print(f"[R17] {len(all_candidates)} violation(s) found.", file=sys.stderr)
+    print(f"[GNT-R17] {len(all_candidates)} violation(s) found.", file=sys.stderr)
 
     if args.output:
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R17] Report written to {args.output}")
+        print(f"[GNT-R17] Report written to {args.output}")
     else:
         print(report)
 

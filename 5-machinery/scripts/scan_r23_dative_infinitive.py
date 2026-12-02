@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-scan_r23_dative_infinitive.py — Empirical check on R23 (dative subject of
+scan_r23_dative_infinitive.py — Empirical check on GNT-R23 (dative subject of
 infinitive).
 
-R23's canonical example is Rom 12:3. Adversarial over-structuring audit
-(2026-04-18) flagged R23 as most-suspect: possibly one-verse crystallization.
+GNT-R23's canonical example is Rom 12:3. Adversarial over-structuring audit
+(2026-04-18) flagged GNT-R23 as most-suspect: possibly one-verse crystallization.
 This scan 5-machinery/tests whether the pattern fires on other verses.
 
 Pattern (broad, for empirical surfacing):
@@ -146,9 +146,9 @@ def scan():
 
 if __name__ == "__main__":
     r = scan()
-    print("=== R23 DATIVE-SUBJECT-OF-INFINITIVE EMPIRICAL SCAN ===\n")
-    print("Question: does R23's pattern (command verb + dative + inf where dat = subj of inf)")
-    print("fire beyond Rom 12:3? If canonical examples are ≤2-3 verses, R23 is one-verse crystallization.\n")
+    print("=== GNT-R23 DATIVE-SUBJECT-OF-INFINITIVE EMPIRICAL SCAN ===\n")
+    print("Question: does GNT-R23's pattern (command verb + dative + inf where dat = subj of inf)")
+    print("fire beyond Rom 12:3? If canonical examples are ≤2-3 verses, GNT-R23 is one-verse crystallization.\n")
     print(f"{len(r)} candidate verses corpus-wide (broad net — Stan triages):\n")
     for x in r:
         print(f"{x['file']} {x['ref']}:")

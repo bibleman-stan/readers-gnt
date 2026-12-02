@@ -12,7 +12,7 @@ Pattern Stan flagged 2026-05-13 on Matt 2:19-20:
 
 The participle is functioning as adverbial-of-attendant-circumstance modifying
 the matrix verb, NOT as a standalone speech-act predication. Per canon §3.6:
-R11 covers finite speech verbs only; participial speech-intros are not
+GNT-R11 covers finite speech verbs only; participial speech-intros are not
 J3-frame-equivalent unless they're the whole speech-act apparatus. When the
 participle is bound to a matrix verb on a prior line, it should merge.
 

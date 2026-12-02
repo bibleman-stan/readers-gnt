@@ -108,7 +108,7 @@ def _is_participle(pos, parsing, exclude_genitive=False):
         exclude_genitive: if True, genitive-case participles (parsing[4] == 'G')
             are excluded.  Pass exclude_genitive=True when scanning for
             main-clause FEF candidates so that genitive-absolute participles
-            (canonically their own proposition under R19) do not produce false
+            (canonically their own proposition under GNT-R19) do not produce false
             positives.
     """
     if not (pos.startswith("V") and len(parsing) >= 4 and parsing[3] == "P"):

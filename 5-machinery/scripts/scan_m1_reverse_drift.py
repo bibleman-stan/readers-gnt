@@ -6,7 +6,7 @@ The forward M1 pipeline finds CURRENTLY-SPLIT pairs that should be merged
 (hendiadys drift). This scanner does the inverse: find CURRENTLY-MERGED
 same-line καί-joined pairs where BOTH halves carry independent finite
 predication — i.e., two distinct atomic thoughts that shouldn't be on one
-line per R12.
+line per GNT-R12.
 
 Signature:
   Line contains a καί/καὶ that splits it into two halves.

@@ -1,7 +1,7 @@
 """
-check_r3_no_line_end_article.py — Layer 1 validator for Rule R3.
+check_r3_no_line_end_article.py — Layer 1 validator for Rule GNT-R3.
 
-R3: A line must not end on a Greek article (ὁ, ἡ, τό and all declined forms).
+GNT-R3: A line must not end on a Greek article (ὁ, ἡ, τό and all declined forms).
     The article is syntactically bound to its noun phrase; splitting them is
     always MALFORMED.
 
@@ -15,7 +15,7 @@ Edge cases handled:
   so "article separated from its substantival adjective head" is flagged.
 
   Genitive adnominal splits (τοῦ θεοῦ following a noun on the next line): NOT
-  an R3 violation. The article is with its own noun; only the genitive phrase
+  an GNT-R3 violation. The article is with its own noun; only the genitive phrase
   is displaced. Check 2 only fires when DET and its immediately following
   N/PROPN/ADJ are on DIFFERENT lines — it does not look back at prior lines.
 """
@@ -38,7 +38,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R3"
+RULE_ID = "GNT-R3"
 ERROR_CLASS = "MALFORMED"
 
 # MorphGNT POS → simplified POS used in checks
@@ -145,7 +145,7 @@ def _bind_verse_tokens(lines: list[str], morph_tokens: list[tuple]) -> list[dict
 # ---------------------------------------------------------------------------
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return R3 violation candidates for one book/chapter."""
+    """Return GNT-R3 violation candidates for one book/chapter."""
     morph_book = load_morphgnt_book(book)
     if not morph_book:
         return []
@@ -257,7 +257,7 @@ def _find_v4_path(book: str, chapter: int) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R3 validator: no line-end article, no DET/N cross-line split."
+        description="GNT-R3 validator: no line-end article, no DET/N cross-line split."
     )
     parser.add_argument("--book", help="Restrict to one book slug (e.g. mark)")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -278,9 +278,9 @@ def main() -> None:
             except FileNotFoundError:
                 break
             except Exception as exc:
-                print(f"[R3] WARNING: {book} ch.{ch} — {exc}", file=sys.stderr)
+                print(f"[GNT-R3] WARNING: {book} ch.{ch} — {exc}", file=sys.stderr)
 
-    report_lines = [f"# R3 violations — {len(all_candidates)} total\n"]
+    report_lines = [f"# GNT-R3 violations — {len(all_candidates)} total\n"]
     for c in all_candidates:
         report_lines.append(
             f"- **{c.verse_ref}** line {c.line_index} [{c.tag}] {c.rationale}\n"
@@ -292,7 +292,7 @@ def main() -> None:
         import os; os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R3] {len(all_candidates)} violations → {args.output}")
+        print(f"[GNT-R3] {len(all_candidates)} violations → {args.output}")
     else:
         print(report)
 

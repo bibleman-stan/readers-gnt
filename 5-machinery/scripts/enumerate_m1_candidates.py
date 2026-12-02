@@ -178,7 +178,7 @@ def process_chapter(v4_path, eng_path, book, morph):
             # SERIES FILTER: if line1 or line_i+2 also starts with καί,
             # this pair is inside a longer N=3+ series, not a bonded N=2
             # pair. M1 is N=2 specifically. Triadic / extended series are
-            # R12 territory (parallel stacking), not M1.
+            # GNT-R12 territory (parallel stacking), not M1.
             prev_line = lines[i-1] if i > 0 else ""
             next_next_line = lines[i+2] if i+2 < len(lines) else ""
             if classify_coord(line1) == "καί":

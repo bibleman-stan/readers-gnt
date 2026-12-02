@@ -224,18 +224,18 @@ def genabs_merge(lines):
 
 
 # --- Layer-1 break-legality (mechanical, mandatory): a line may not END on a
-# leader that grammatically governs what FOLLOWS. R3 (article), R4 (negation),
-# R8 (framing device) all share one fix: such a line MERGES FORWARD into the
-# next. R7 (multi-word vocative) shares one fix too: keep consecutive vocative-
+# leader that grammatically governs what FOLLOWS. GNT-R3 (article), GNT-R4 (negation),
+# GNT-R8 (framing device) all share one fix: such a line MERGES FORWARD into the
+# next. GNT-R7 (multi-word vocative) shares one fix too: keep consecutive vocative-
 # case tokens on one line. Predicates copied verbatim from 5-machinery/validators/syntax/
 # check_r{3,4,7,8}_*.py so the pre-commit canon gate is guaranteed to pass. ---
 
-_FRAMING = {"ἰδού", "διό", "οὖν", "ἀλλά", "γάρ", "πλήν", "τοιγαροῦν"}   # R8 closed list
-_NUN = {"νῦν", "νυν", "νύν"}                                          # R8 "νῦν δέ"
+_FRAMING = {"ἰδού", "διό", "οὖν", "ἀλλά", "γάρ", "πλήν", "τοιγαροῦν"}   # GNT-R8 closed list
+_NUN = {"νῦν", "νυν", "νύν"}                                          # GNT-R8 "νῦν δέ"
 _DE = {"δέ", "δε"}
-_NEG_LEM = {"οὐ", "μή", "οὐδέ", "μηδέ", "οὐκέτι", "μηκέτι", "μήποτε", "οὐχί", "μήτι"}  # R4
+_NEG_LEM = {"οὐ", "μή", "οὐδέ", "μηδέ", "οὐκέτι", "μηκέτι", "μήποτε", "οὐχί", "μήτι"}  # GNT-R4
 _NEG_SURF = {"οὐ", "οὐκ", "οὐχ", "μή", "οὐδέ", "μηδέ", "οὐκέτι", "μηκέτι", "μήποτε"}
-_R9_OPENERS = {"ἵνα", "ὥστε", "ὅτι", "διότι", "ὅταν", "ὅτε", "εἰ", "ἐάν", "καθώς", "μήποτε"}  # R9
+_R9_OPENERS = {"ἵνα", "ὥστε", "ὅτι", "διότι", "ὅταν", "ὅτε", "εἰ", "ἐάν", "καθώς", "μήποτε"}  # GNT-R9
 _SENT_TERM = {".", ";", "·", "·"}   # period, ; (Greek '?'), ano teleia, middle dot
 
 
@@ -258,7 +258,7 @@ def _rtok(w, v0):
 
 
 def merge_split_vocatives(lines):
-    """R7: 2+ consecutive vocative-case tokens (parse case == 'V') that fall on
+    """GNT-R7: 2+ consecutive vocative-case tokens (parse case == 'V') that fall on
     different ATU lines form one indivisible address unit -> merge. Skip the
     stacked-parallel case (a line carrying its own genitive/adjective modifier
     alongside the vocative — each such address keeps its own line, canon §3.9)."""
@@ -287,7 +287,7 @@ def merge_split_vocatives(lines):
 
 
 def merge_cognition_hoti(lines, hoti_dec):
-    """R10 (canon §2.1): bind a ὅτι-COMPLEMENT to its matrix verb; leave a causal/
+    """GNT-R10 (canon §2.1): bind a ὅτι-COMPLEMENT to its matrix verb; leave a causal/
     adverbial ὅτι and a re-performed direct-discourse ὅτι standing. The bind/stand
     call is sourced MECHANICALLY from the Macula treebank (`rule=that-VP` complement
     vs `sub-CL`/`role=adv` causal; deixis test for direct-vs-indirect), keyed
@@ -317,7 +317,7 @@ def merge_cognition_hoti(lines, hoti_dec):
 #   FRAME (temporal/conditional/concessive) preceding its main clause -> bind FORWARD
 #   purpose / result / complement / relative clause following its head -> bind BACKWARD
 # NOT bound: coordinate main clauses (no subordinator); a direct-speech quote after
-# a finite speech-verb intro (R11 cataphoric frame is itself an ATU). ὅτι is left to
+# a finite speech-verb intro (GNT-R11 cataphoric frame is itself an ATU). ὅτι is left to
 # merge_cognition_hoti (cognition binds; recitative/speech ὅτι stays a quote). ---
 _FWD_FRAME = {"ὅτε", "ὅταν", "εἰ", "ἐάν", "ἐπάν", "ἐπειδή", "ἐπεί", "ἡνίκα",
               "ὁπότε"}                                        # frame precedes apodosis
@@ -329,10 +329,10 @@ _BWD_SUB = {"ἵνα", "ὅπως", "μήποτε", "διότι",               
 # get out UNTIL you pay", Matt 5:26), so it binds BACKWARD, not forward. (Moved out
 # of _FWD_FRAME 2026-05-24 per the §7.3 Greek-lens audit — as forward-frames they
 # stranded.) The rarer fronted πρίν (John 8:58) is left as a residual.
-# NOTE: ὥστε is deliberately NOT here. Consecutive-result ὥστε is governed by R25
+# NOTE: ὥστε is deliberately NOT here. Consecutive-result ὥστε is governed by GNT-R25
 # (canon §3.14a), which has its own gated test (<=8 words, co-referential subject,
-# illative-exclusion list). Binding ὥστε under this flat pass would override R25
-# and merge illative-ὥστε cases R25 split-maintains. Leave ὥστε to R25.
+# illative-exclusion list). Binding ὥστε under this flat pass would override GNT-R25
+# and merge illative-ὥστε cases GNT-R25 split-maintains. Leave ὥστε to GNT-R25.
 # Verbs of entreaty/command take a ἵνα COMPLEMENT (not a final clause); the
 # complement binds to that verb, so a ἵνα directly after one of these binds back
 # normally — but a ἵνα must never bind across an intervening clause (guarded by
@@ -372,7 +372,7 @@ def _has_finite(ws):
 def _is_speech_frame(ws):
     """Segment that introduces a direct-speech quote (a speech verb, FINITE or a
     PARTICIPIAL λέγων/λεγούσης/λέγοντες): the NEXT segment is the quote and must NOT
-    bind back into it (R11 — the announcement is its own cataphoric ATU). Including
+    bind back into it (GNT-R11 — the announcement is its own cataphoric ATU). Including
     the participial form stops a quote binding back into 'ἤκουσα φωνὴν...λεγούσης·'."""
     return any(w["mpos"].startswith("V") and (w["mood"] in FINITE or w["mood"] == "P")
                and w["lemma"] in SPEECH for w in ws)
@@ -423,7 +423,7 @@ def _fvcount(ws):
     verbs (matrix predication + the subordinate frame's). A bind producing >2 finite
     verbs is fusing a distinct independent predication (Heb 4:16 'ἵνα λάβωμεν ἔλεος /
     καὶ χάριν εὕρωμεν'; Mark 4:25 sorites) and is refused. This is the canon's
-    'second-predication' criterion (R20) operationalized for finite clauses."""
+    'second-predication' criterion (GNT-R20) operationalized for finite clauses."""
     return sum(1 for w in ws if w["mpos"].startswith("V") and w["mood"] in FINITE)
 
 
@@ -442,7 +442,7 @@ def _is_rel_conditional(ws):
 # Deliberately EXCLUDED: καί (continuity — MORE likely to bind), τε (tight phrase-
 # coordination), γε/δή (emphatics, not connectives). οὖν is a held candidate
 # (inferential in Paul → resists; Johannine οὖν is resumptive ≈ continuity → binds):
-# test in audit before adding. ἀλλά/διό are prepositive framing (R8 leads).
+# test in audit before adding. ἀλλά/διό are prepositive framing (GNT-R8 leads).
 _DEV_CONNECTIVE = {"δέ", "γάρ", "μέν"}
 
 
@@ -632,9 +632,9 @@ def merge_parallel_elided_verb(segments, v0):
 
 
 def merge_line_end_leaders(lines, v0):
-    """R3/R4/R8: no ATU line may END on a forward-governing leader — an article
-    (R3, MorphGNT POS 'RA'), a non-terminal negation whose scope is off-line
-    (R4), or a framing device (R8: ἰδού/διό/οὖν/ἀλλά/γάρ/πλήν/τοιγαροῦν, νῦν δέ).
+    """GNT-R3/GNT-R4/GNT-R8: no ATU line may END on a forward-governing leader — an article
+    (GNT-R3, MorphGNT POS 'RA'), a non-terminal negation whose scope is off-line
+    (GNT-R4), or a framing device (GNT-R8: ἰδού/διό/οὖν/ἀλλά/γάρ/πλήν/τοιγαροῦν, νῦν δέ).
     Such a line merges FORWARD into the next (STRONG-MERGE). Last-line carry that
     can't merge forward is left as-is."""
     def is_article(w):
@@ -660,7 +660,7 @@ def merge_line_end_leaders(lines, v0):
                 return False
         return True
 
-    def is_subord_opener(ws):   # R9: subordinate-clause opener must not trail
+    def is_subord_opener(ws):   # GNT-R9: subordinate-clause opener must not trail
         last = ws[-1]
         return _strip_p(_rtok(last, v0)) in _R9_OPENERS or last["lemma"] in _R9_OPENERS
 

@@ -1,15 +1,15 @@
 """
-check_r9_subordinate_clause.py — Layer 1 validator for Rule R9.
+check_r9_subordinate_clause.py — Layer 1 validator for Rule GNT-R9.
 
-R9 (canon §3.4): Subordinate-clause-opener particles must LEAD their content —
+GNT-R9 (canon §3.4): Subordinate-clause-opener particles must LEAD their content —
 they must never trail a line. When found line-final, the opener is severed from
 the clause it governs and must merge forward.
 
-Closed list (Closed-List Registry §3.4 "R9 subordinate-clause openers"):
+Closed list (Closed-List Registry §3.4 "GNT-R9 subordinate-clause openers"):
   ἵνα, ὥστε, ὅτι, διότι, ὅταν, ὅτε, εἰ, ἐάν, καθώς, μήποτε
 
-Note on ὅτι: R10 handles the cognition-vs-declaration split-vs-merge decision
-WITHIN a line (or across lines for the merged/split state). R9 enforces only
+Note on ὅτι: GNT-R10 handles the cognition-vs-declaration split-vs-merge decision
+WITHIN a line (or across lines for the merged/split state). GNT-R9 enforces only
 the "never line-final" piece — a trailing ὅτι is MALFORMED regardless of the
 verb class that precedes it.
 
@@ -37,7 +37,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R9"
+RULE_ID = "GNT-R9"
 ERROR_CLASS = "MALFORMED"
 
 # Subordinate-clause openers that must never trail a line.
@@ -67,7 +67,7 @@ _BOOKS: list[str] = [
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R9 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R9 violations in this chapter."""
     v4 = load_v4_editorial(book, chapter)
     candidates: List[Candidate] = []
 
@@ -88,7 +88,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
                     tag="STRONG-MERGE",
                     error_class=ERROR_CLASS,
                     rationale=(
-                        f"R9: subordinate-clause opener '{last_token}' trails line — "
+                        f"GNT-R9: subordinate-clause opener '{last_token}' trails line — "
                         f"must lead its clause (merge forward)"
                     ),
                     context=context,
@@ -107,8 +107,8 @@ def _build_context(v4_lines: list, line_index: int) -> str:
 
 def _format_report(candidates: List[Candidate]) -> str:
     if not candidates:
-        return "## R9 subordinate-clause-introduction\n\nNo violations found.\n"
-    lines = [f"## R9 subordinate-clause-introduction — {len(candidates)} violation(s)\n"]
+        return "## GNT-R9 subordinate-clause-introduction\n\nNo violations found.\n"
+    lines = [f"## GNT-R9 subordinate-clause-introduction — {len(candidates)} violation(s)\n"]
     for c in candidates:
         lines.append(
             f"- **{c.verse_ref}** (line {c.line_index}) [{c.tag}]\n"
@@ -122,7 +122,7 @@ def _format_report(candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R9 validator: subordinate-clause openers must not trail a line."
+        description="GNT-R9 validator: subordinate-clause openers must not trail a line."
     )
     parser.add_argument("--book", help="Restrict to one book slug (e.g. 'mark')")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -145,7 +145,7 @@ def main() -> None:
             except FileNotFoundError:
                 break
             except Exception as exc:
-                print(f"[R9] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R9] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
                 ch += 1
                 if ch > 200:
                     break
@@ -154,17 +154,17 @@ def main() -> None:
             try:
                 all_candidates.extend(check_book_chapter(slug, chapter_num))
             except Exception as exc:
-                print(f"[R9] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R9] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
 
     report = _format_report(all_candidates)
-    print(f"[R9] {len(all_candidates)} violation(s) found.", file=sys.stderr)
+    print(f"[GNT-R9] {len(all_candidates)} violation(s) found.", file=sys.stderr)
 
     if args.output:
         import os
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R9] Report written to {args.output}")
+        print(f"[GNT-R9] Report written to {args.output}")
     else:
         print(report)
 

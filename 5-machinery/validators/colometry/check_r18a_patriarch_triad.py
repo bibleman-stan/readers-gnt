@@ -1,12 +1,12 @@
 """
-check_r18a_patriarch_triad.py — Layer 3 colometry validator for Rule R18a-GNT.
+check_r18a_patriarch_triad.py — Layer 3 colometry validator for Rule GNT-R18a.
 
-R18a-GNT (canon §8 Frozen divine triads, Patriarch-deity-triad sub-entry):
+GNT-R18a (canon §8 Frozen divine triads, Patriarch-deity-triad sub-entry):
 The Exodus 3:6 LXX citation ὁ θεὸς Ἀβραάμ καὶ ὁ θεὸς Ἰσαάκ καὶ ὁ θεὸς Ἰακώβ
 (and its anchor-shared variants) MUST keep the spanning sequence
 θεός→Ἀβραάμ→Ἰσαάκ→Ἰακώβ whole on a single line within a verse-block.
 
-Ported from BoFM R18a (codified 2026-05-11; readers-bofm commit 2e4767e).
+Ported from BOFM-R18a (codified 2026-05-11; readers-bofm commit 2e4767e).
 
 The triad surfaces in the GNT at 5 loci: Matt 22:32, Mark 12:26, Luke 20:37,
 Acts 3:13, Acts 7:32. Variants attested:
@@ -48,7 +48,7 @@ from validators.common import (
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 
-RULE_ID = "R18a"
+RULE_ID = "GNT-R18a"
 ERROR_CLASS = "DEVIATION"   # Layer 3 editorial — patriarch-triad merge
 
 
@@ -97,7 +97,7 @@ def _triad_spans_tokens(tokens: list[str]) -> bool:
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return R18a-GNT candidates for one chapter. Conforms to run_all.py contract."""
+    """Return GNT-R18a candidates for one chapter. Conforms to run_all.py contract."""
     chapter_path: str | None = None
     for slug, ch_num, fp in iter_v4_chapters():
         if slug == book and ch_num == chapter:
@@ -109,7 +109,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 
 
 def _scan_chapter(book: str, chapter: int, filepath: str) -> List[Candidate]:
-    """Scan one chapter for R18a-GNT violations."""
+    """Scan one chapter for GNT-R18a violations."""
     candidates: List[Candidate] = []
     try:
         verses = parse_chapter_file(filepath)
@@ -155,7 +155,7 @@ def _scan_chapter(book: str, chapter: int, filepath: str) -> List[Candidate]:
             rule=RULE_ID,
             tag="STRONG-MERGE",
             error_class=ERROR_CLASS,
-            rationale="patriarch-deity-triad spans multiple lines; merge required (R18a-GNT)",
+            rationale="patriarch-deity-triad spans multiple lines; merge required (GNT-R18a)",
         ))
     return candidates
 
@@ -176,9 +176,9 @@ def main(argv: list[str] | None = None) -> int:
         all_candidates.extend(_scan_chapter(slug, chapter, filepath))
 
     if args.output:
-        write_candidates(all_candidates, args.output, title="R18a-GNT validator report")
+        write_candidates(all_candidates, args.output, title="GNT-R18a validator report")
 
-    print(f"R18a-GNT: {len(all_candidates)} candidates")
+    print(f"GNT-R18a: {len(all_candidates)} candidates")
     for c in all_candidates:
         print(f"  {c.verse_ref}: {c.line_text[:80]}")
 

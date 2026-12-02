@@ -586,14 +586,14 @@ def is_genitive_noun_or_pronoun(pos: str, parsing: str) -> bool:
 
 # Human-readable names for known rule codes
 _RULE_NAMES: dict[str, str] = {
-    "R2":  "subordinate clause break",
-    "R11": "direct-speech introduction",
-    "R18": "vocative own line",
-    "R19": "genitive absolute own line",
-    # R25 retired 2026-04-18 (folded into R11; see canon §9). No validator emits
+    "GNT-R2":  "subordinate clause break",
+    "GNT-R11": "direct-speech introduction",
+    "GNT-R18": "vocative own line",
+    "GNT-R19": "genitive absolute own line",
+    # GNT-R25 retired 2026-04-18 (folded into GNT-R11; see canon §9). No validator emits
     # this code; entry preserved here only as a defensive fallback if older
     # baseline.json data is encountered.
-    "R25": "[RETIRED] speech-frame absorption (folded into R11)",
+    "GNT-R25": "[RETIRED] speech-frame absorption (folded into GNT-R11)",
     "M1":  "merge override (bonded pair)",
     "M2":  "merge override (coordinate pair)",
     "M3":  "merge override (FEF)",
@@ -618,12 +618,12 @@ def write_candidates(
 
         ## MALFORMED (Layer 1 violations) — N total
 
-        ### R18 (N) — vocative own line
+        ### GNT-R18 (N) — vocative own line
         - verse_ref — line N — "text" — rationale
 
         ## DEVIATION (Layer 3 violations) — N total
 
-        ### R19 (N) — genitive absolute own line
+        ### GNT-R19 (N) — genitive absolute own line
         - ...
 
     Groups: first by error_class (MALFORMED then DEVIATION then others),

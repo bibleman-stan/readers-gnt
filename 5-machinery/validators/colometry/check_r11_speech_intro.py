@@ -1,11 +1,11 @@
 """
-check_r11_speech_intro.py — Layer 2 colometry validator for Rule R11.
+check_r11_speech_intro.py — Layer 2 colometry validator for Rule GNT-R11.
 
-R11 (canon §3.6): finite speech verb (λέγω/φημί/ἀποκρίνομαι) + frame gets its
+GNT-R11 (canon §3.6): finite speech verb (λέγω/φημί/ἀποκρίνομαι) + frame gets its
 own line; quoted content begins on next line.
 
 Violation: line has 3rd-person indicative speech verb + another finite/imperative,
-no speech-boundary marker at end, no ὅτι (indirect speech → R10).
+no speech-boundary marker at end, no ὅτι (indirect speech → GNT-R10).
 
 FP filters (applied in order before emit_candidate):
   Class A  — negated speech verb (non-occurrence of speech)
@@ -44,7 +44,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R11"
+RULE_ID = "GNT-R11"
 ERROR_CLASS = "DEVIATION"
 
 # Finite narrative speech-intro lemmas (3rd-person indicative only).
@@ -134,7 +134,7 @@ def _has_preceding_negation(token_index: int, line_tokens: list) -> bool:
 
     Class A filter: a speech verb preceded by οὐ/οὐκ/οὐχ/μή/οὐδέ/μηδέ is
     describing the NON-occurrence of speech (e.g. οὐκ ἀπεκρίνατο οὐδέν).
-    R11 does not apply — no speech content is being introduced.
+    GNT-R11 does not apply — no speech content is being introduced.
     """
     if token_index == 0:
         return False
@@ -413,7 +413,7 @@ def _build_context(v4_lines: list, line_index: int) -> str:
 # ─── Core checker ─────────────────────────────────────────────────────────────
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return list of Candidate objects flagging R11 violations in this chapter."""
+    """Return list of Candidate objects flagging GNT-R11 violations in this chapter."""
     v4 = load_v4_editorial(book, chapter)
     morph = _load_morphgnt_with_lemma(book)
 
@@ -467,7 +467,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
         if _ends_with_speech_boundary(vline.text):
             continue
 
-        # Exclusion 2: ὅτι on the line — indirect speech (R10), not R11.
+        # Exclusion 2: ὅτι on the line — indirect speech (GNT-R10), not GNT-R11.
         has_hoti = any(strip_punctuation(w) == "ὅτι" for w in vline.text.split())
         if has_hoti:
             continue
@@ -524,7 +524,7 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
         kind = "imperative(s)" if imperatives else "finite verb(s)"
         tag = "STRONG-SPLIT"
         rationale = (
-            f"R11: speech-intro line has leaked {kind} "
+            f"GNT-R11: speech-intro line has leaked {kind} "
             f"{[w+'('+l+')' for w,l in leaked]}; "
             f"intro verbs: {[w+'('+l+')' for w,l in speech_verbs]}"
         )
@@ -548,8 +548,8 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 
 def _format_report(candidates: List[Candidate]) -> str:
     if not candidates:
-        return "## R11 direct-speech-introduction\n\nNo violations found.\n"
-    lines = [f"## R11 direct-speech-introduction — {len(candidates)} violation(s)\n"]
+        return "## GNT-R11 direct-speech-introduction\n\nNo violations found.\n"
+    lines = [f"## GNT-R11 direct-speech-introduction — {len(candidates)} violation(s)\n"]
     for c in candidates:
         lines.append(
             f"- **{c.verse_ref}** (line {c.line_index}) [{c.tag}]\n"
@@ -563,7 +563,7 @@ def _format_report(candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R11 validator: direct-speech introduction on its own line."
+        description="GNT-R11 validator: direct-speech introduction on its own line."
     )
     parser.add_argument("--book", help="Restrict to one book slug (e.g. 'mark')")
     parser.add_argument("--chapter", type=int, help="Restrict to one chapter (requires --book)")
@@ -586,7 +586,7 @@ def main() -> None:
             except FileNotFoundError:
                 break
             except Exception as exc:
-                print(f"[R11] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R11] WARNING: {args.book} ch.{ch} skipped — {exc}", file=sys.stderr)
                 ch += 1
                 if ch > 200:
                     break
@@ -595,7 +595,7 @@ def main() -> None:
             try:
                 all_candidates.extend(check_book_chapter(slug, chapter_num))
             except Exception as exc:
-                print(f"[R11] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
+                print(f"[GNT-R11] WARNING: {slug} ch.{chapter_num} skipped — {exc}", file=sys.stderr)
 
     report = _format_report(all_candidates)
 
@@ -603,7 +603,7 @@ def main() -> None:
         os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R11] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R11] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

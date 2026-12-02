@@ -1,7 +1,7 @@
 """
-check_r6_fixed_phrases.py — Layer 1 validator for Rule R6.
+check_r6_fixed_phrases.py — Layer 1 validator for Rule GNT-R6.
 
-R6: Fixed phrases stay together.
+GNT-R6: Fixed phrases stay together.
   Certain multi-word Greek expressions are idiomatic units; splitting them
   across v1.5/grk lines is MALFORMED.
 
@@ -26,7 +26,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R6"
+RULE_ID = "GNT-R6"
 ERROR_CLASS = "MALFORMED"
 
 # Longer phrases must come before any phrase that is a sub-sequence of them.
@@ -59,7 +59,7 @@ def _normalize(word: str) -> str:
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R6 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R6 violations in this chapter."""
     v4 = load_v4_editorial(book, chapter)
 
     # Build a flat token list: (norm_word, line_index, position_in_line, verse_ref)
@@ -131,9 +131,9 @@ def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     """Render candidates as a grouped markdown report."""
     if not all_candidates:
-        return "## R6 violations\n\nNo violations found.\n"
+        return "## GNT-R6 violations\n\nNo violations found.\n"
 
-    lines = ["## R6 — fixed phrases split across lines\n"]
+    lines = ["## GNT-R6 — fixed phrases split across lines\n"]
     current_book = None
     for c in all_candidates:
         book_label = getattr(c, "book", "")
@@ -152,7 +152,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R6 validator: fixed Greek phrases must not be split across lines."
+        description="GNT-R6 validator: fixed Greek phrases must not be split across lines."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'mark')")
     parser.add_argument(
@@ -184,7 +184,7 @@ def main() -> None:
                 break
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R6] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R6] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -193,7 +193,7 @@ def main() -> None:
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R6] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R6] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

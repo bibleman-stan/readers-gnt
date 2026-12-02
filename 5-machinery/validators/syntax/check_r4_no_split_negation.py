@@ -1,7 +1,7 @@
 """
-check_r4_no_split_negation.py — Layer 1 validator for Rule R4.
+check_r4_no_split_negation.py — Layer 1 validator for Rule GNT-R4.
 
-R4: Never split negation from what it negates.
+GNT-R4: Never split negation from what it negates.
   A line ending on a negation particle (with the negated element on the next
   line) is always MALFORMED.
 
@@ -27,7 +27,7 @@ from validators.common import (
 )
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-RULE_ID = "R4"
+RULE_ID = "GNT-R4"
 ERROR_CLASS = "MALFORMED"
 
 # Lemmas that are negation particles (covers full and apocopated forms via
@@ -59,7 +59,7 @@ BOOKS: list[str] = [
 _SENTENCE_TERMINAL: frozenset[str] = frozenset({".", ";", "\u0387", "\u00b7"})
 
 # Subordinating conjunctions whose appearance at the start of the NEXT line
-# confirms that the negation's scope is severed — genuine R4 pattern.
+# confirms that the negation's scope is severed — genuine GNT-R4 pattern.
 _SCOPE_SUBORDINATORS: frozenset[str] = frozenset(
     {"ὅτι", "ἵνα", "ὡς", "ὅπως", "εἰ", "ἐάν", "ὅταν", "διότι", "ὅτε", "ὁπόταν"}
 )
@@ -142,7 +142,7 @@ def _next_line_is_negation_scope(next_line) -> bool:
 
 
 def check_book_chapter(book: str, chapter: int) -> List[Candidate]:
-    """Return Candidate objects flagging R4 violations in this chapter."""
+    """Return Candidate objects flagging GNT-R4 violations in this chapter."""
     macula = load_macula_chapter(book, chapter)
     v4 = load_v4_editorial(book, chapter)
     tokens = map_tokens_to_lines(v4, macula)
@@ -218,9 +218,9 @@ def _build_context(v4, line_index: int) -> str:
 def _format_markdown(all_candidates: List[Candidate]) -> str:
     """Render candidates as a grouped markdown report."""
     if not all_candidates:
-        return "## R4 violations\n\nNo violations found.\n"
+        return "## GNT-R4 violations\n\nNo violations found.\n"
 
-    lines = ["## R4 violations\n"]
+    lines = ["## GNT-R4 violations\n"]
     current_book = None
     for c in all_candidates:
         book_label = getattr(c, "book", "")
@@ -239,7 +239,7 @@ def _format_markdown(all_candidates: List[Candidate]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="R4 validator: no negation particle stranded at line end."
+        description="GNT-R4 validator: no negation particle stranded at line end."
     )
     parser.add_argument("--book", help="Restrict to one book (e.g. 'mark')")
     parser.add_argument(
@@ -271,7 +271,7 @@ def main() -> None:
                 break
             except Exception as exc:  # noqa: BLE001
                 print(
-                    f"[R4] WARNING: {book} ch.{ch} skipped — {exc}",
+                    f"[GNT-R4] WARNING: {book} ch.{ch} skipped — {exc}",
                     file=sys.stderr,
                 )
 
@@ -280,7 +280,7 @@ def main() -> None:
     if args.output:
         with open(args.output, "w", encoding="utf-8") as fh:
             fh.write(report)
-        print(f"[R4] Report written to {args.output} ({len(all_candidates)} violations)")
+        print(f"[GNT-R4] Report written to {args.output} ({len(all_candidates)} violations)")
     else:
         print(report)
 

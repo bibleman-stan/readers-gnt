@@ -2,12 +2,12 @@
 scan_r18_class3_orphan_vocatives.py
 ====================================
 
-Surface candidates for R18 Class 3 (object-appositive merge) where a vocative
+Surface candidates for GNT-R18 Class 3 (object-appositive merge) where a vocative
 phrase sits on its own line but the IMMEDIATELY PRECEDING content line carries
 a 2p element (pronoun OR 2p finite verb) within the same clause-span.
 
 Motivation: Matt 2:6 case (commit 1023ef23) revealed that some OT-quote
-passages preserve Hebrew poetic colon structure against R18 Class 3 + §8
+passages preserve Hebrew poetic colon structure against GNT-R18 Class 3 + §8
 Fronting Paradox. Stan asked for corpus audit (2026-05-13). Per CLAUDE.md,
 this surfaces candidates for editorial review; auto-application is Cat A
 when the rule fires unambiguously.
@@ -200,10 +200,10 @@ def main():
         all_cands.extend(cands)
 
     if not all_cands:
-        print("0 R18 Class 3 orphan-vocative candidates corpus-wide.")
+        print("0 GNT-R18 Class 3 orphan-vocative candidates corpus-wide.")
         return 0
 
-    print(f"{len(all_cands)} R18 Class 3 orphan-vocative candidates:\n")
+    print(f"{len(all_cands)} GNT-R18 Class 3 orphan-vocative candidates:\n")
     for c in all_cands:
         print(f"  {c['book']} {c['ref_a']} (lines {c['line_a']}–{c['line_b']} in {c['chapter_file']})")
         print(f"    A: {c['text_a']}")
