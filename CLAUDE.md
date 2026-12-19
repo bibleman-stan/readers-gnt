@@ -1,53 +1,55 @@
-# Greek New Testament Reader — Claude Code Instructions
+# Greek New Testament reader: Claude Code instructions
 
-**Work here. Do not hand off.** The gates live where the corpus lives: the
-pre-commit validators and cascade-staleness checks run in this repo. (Until
-2026-11-30 this file told sessions to hand off to a user-home orchestrator at
-`C:\Users\bibleman\`; that orchestrator was retired in the 2026-06-28
-repo-autonomy reorganization and no longer exists.)
+gnt-reader.com shows the SBL Greek New Testament divided into lines, with the King James English beside it.
 
-## What this is
+## What governs the work
 
-A colometric reading edition of the Greek New Testament at **gnt-reader.com**. Each line on the page is an atomic thought unit (ATU); structural English gloss + KJV verbatim aligned to Greek cola. Sibling to readers-bofm + readers-tanakh. Substrate for readers-gnt-morph (the morphological decomposition layer) and rev-reader (the Revelation background-swap layer).
+- **One plan covers all five readers** (Stan, 2026-12-19, m222): `atu-nlp-wiki/admin/rebuild-plan.md`. What still holds
+  from earlier rulings is in `atu-nlp-wiki/admin/rulings-in-force.md`.
+- **The pages now online stay as they are** until a replacement is checked and Stan approves it.
+- **The old line rules, overrides, holds and adjudications govern nothing in the rebuild.** The old programs stay only
+  where the online edition needs them.
+- The rebuild has two products: automated layers, each a named, published method run by a program on one fixed text, and
+  Stan's edition, made by hand. No program fills in, corrects or scores Stan's edition.
+- **Everything that stays has to be justified,** and a change carries its documentation with it.
 
-- **Data sources**: SBLGNT (Greek text); SBLGNT-lowfat + MorphGNT (clause-atoms + morph); Macula Greek (clause structures) — the rich attribute layer lives at `research/macula-greek/SBLGNT/lowfat/`
-- **Source files**: `data/text-files/v1.5/grk/` (Greek ATU lines) + `data/text-files/v1.5/eng-kjv/` (KJV gloss, aligned line-for-line). **GNT is at v1.5** — the SBLGNT-native mechanical fabric (`5-machinery/scripts/sblgnt_v1_fabric.py` + `sblgnt_generate.py`) + ported Layer-1 binding rules; a deploy-then-refine baseline. **v2 (LLM adjudication on residuals) and v3 (editorial) are NOT yet built.** See `data/text-files/README.md`.
-- **Build**: `5-machinery/scripts/build_books.py` reads `v1.5/grk` + `v1.5/eng-kjv` → `books/*.html` (what the web app serves)
-- **Live deploy**: gnt-reader.com — GitHub Actions publishes only the paths in `.github/site-files.txt` (since 2026-11-30). A file the reader needs must be on that list.
-- **Sibling consumers**: `readers-gnt-morph/` (morpheme layer) and `rev-reader/` (Revelation background-swap) consume from this repo; never write to it
+## Who does what
 
-## Where to look
-
-| For | Go to |
+| Who | Does |
 |---|---|
-| **decisions waiting on Stan** | `atu-method/method-pending-decisions.md` — this repo has no queue of its own; tag the entry *gnt* |
-| **decisions already made** | `atu-method/method-decision-log.md` |
-| what is live, per reader | `atu-method/2-evidence/deployment-status.md` — never infer it from this file |
-| the doc map | [`3-project/00-index.md`](3-project/00-index.md) |
-| retractions | [`2-evidence/retraction-log.md`](2-evidence/retraction-log.md) |
-| cross-corpus method (authoritative for canon) | `atu-method/00-start-here.md`, `atu-method/1-method/framework.md` |
-| per-repo GNT canon | `private/01-method/` — gitignored; `private/` is a junction into `Dropbox\gnt-reader-private` (recreate it on a new machine: `4-process/03-architecture.md`) |
-| the code | `5-machinery/` (`scripts/`, `validators/`) |
+| **This repo** | the website: pages, display, what gets published |
+| **CodPipe** (Codex, `atu-pipeline`) | the computing: checking editions, word numbers, parses, Text-Fabric, layers |
+| **ClWiki** (`atu-nlp-wiki`) | research, how results are evaluated, the plan |
+| **ClAM** (`atu-method`) | advice on method and source; decisions, open and made |
+| **CodAM** (Codex) | leads the clean-up, challenges designs |
 
-**Before acting on anything decided in another repo, read that repo's session
-transcript** (`JSONL: <workspace>`).
+A display fault is fixed here. A fault in the data goes to CodPipe. Never change the words
+or a supplied division to repair the display.
 
-## A gate that was blind
+Still open for this reader: which edition of the Greek the rebuild uses.
 
-**The pre-commit gate matched nothing from 2026-05-24 to 2026-11-30.** Its corpus
-triggers pointed at data/text-files/v4/ (no longer exists), which was relabelled to `data/text-files/v1.5/` in
-`b3e2547c`; 11 corpus commits went through ungated. Repointed under atu-method
-m17 (`3d73a245`). The next corpus commit is the first in six months to run the
-validators — if it blocks, the baseline question comes first; **never
-`--update-baseline`**, and no `--no-verify` without Stan saying so.
+## The edition now online
 
-## History
+| What | Where |
+|---|---|
+| Greek lines; King James lines matched to them | `data/text-files/v1.5/grk/`, `data/text-files/v1.5/eng-kjv/` |
+| page builder | `5-machinery/scripts/build_books.py`, which writes `books/` |
+| what gets published | `.github/site-files.txt`; a file the site needs must be on it |
+| map of the documents | `3-project/00-index.md` |
 
-The full prior operational discipline (208-line CLAUDE.md, before the 2026-05-19
-vault unification) is archived at
-[`_archive/2026-05-19-pre-unification/CLAUDE.md`](_archive/2026-05-19-pre-unification/CLAUDE.md),
-with the old directives queue and its supersession note beside it. This file was a
-hand-off stub from 2026-05-19 until 2026-11-30; it was rewritten on
-`readers-bofm`'s pattern under atu-method decision m17.
+The English lines are made with `atu-method/atu_method/kjv_alignment/`, and the Modern words with
+`atu-method/atu_method/swaps/`. Check that both are there before a rebuild. The builder carries on without the Modern
+words if it cannot find them, so a build that finishes is not proof that everything is on the page.
 
-`Audit-skippable per §7.3 (§7.4 — documentation only; no canon, no rule, no data)`
+`readers-gnt-morph` and `rev-reader` read from this repo and never write to it.
+
+## Rules
+
+- **This repository is public.** Commit only what may be given out. Restricted sources stay in `private/`, which is not committed. Keep every license, credit and source declaration.
+- Before a push, look at every commit it would send and what it changes on the site. After it, compare the live page with what you meant to publish.
+- Remove an old program only after checking what calls it. Never delete untracked or private files in a clean-up.
+- The commit hooks check that Greek and English line counts match, that no English line is missing, that the validators find nothing new, and that the built page is in the commit. They do not read the page: do that yourself. If one blocks, find the cause. Never run `--update-baseline` without Stan saying so.
+- For Greek grammar, look in the MACULA annotation first. Use a pattern in the spelling only where MACULA has nothing.
+- Never `--no-verify` without Stan saying so.
+- The words on the site are for readers: no internal terms such as "gold", "v1.5" or "substrate".
+- Before acting on a decision made in another repo, read it there. Open decisions: `atu-method/method-pending-decisions.md`; made: `atu-method/method-decision-log.md`.
