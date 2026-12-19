@@ -12,19 +12,22 @@ A complete colometric reading edition of the SBL Greek New Testament. All 27 boo
 
 Colometric analysis of the Greek New Testament has a growing scholarly literature (Marschall 2024; Lee & Scott 2009; Nasselqvist 2015), yet no complete reading edition has been produced with consistent, stated criteria applied uniformly across the entire text. This project provides that edition.
 
-## Method
+## Edition and rebuild
 
-This edition implements the **ATU Method** — a cross-corpus methodology framework maintained at [atu-method](https://github.com/bibleman-stan/atu-method) and shared with the sibling readers ([readers-tanakh](https://github.com/bibleman-stan/readers-tanakh), [readers-bofm](https://github.com/bibleman-stan/readers-bofm)).
+The pages in [books](books/) preserve the existing edition. See the
+[publication list](.github/site-files.txt) for the files the site serves.
 
-Every editorial break is positively justified. Three forces operate at every candidate boundary:
+Under [m222](https://github.com/bibleman-stan/atu-method/blob/main/method-decision-log.md),
+the five readers share a computational pipeline and documentation. Each
+automated view follows its named method on a specific edition of the text.
+Stan's hand-curated edition is separate. No old line decision automatically
+changes either one. Keep the deployed pages intact until a replacement is
+verified and approved. Earlier implementation details are available at
+Git tag `before-clean-slate-2026-12-19`.
 
-- **Generative.** Each proposition splits by default (`framework.md §1.1`). Five structural justifications (J1–J5: parallel series, portrait accumulation, speech-act announcement, classical commata, substantive adjunct) extend the rule to non-predicated atomic thoughts.
-- **Subtractive.** Four merge-overrides (M1–M4: Gorgianic bonded pair, verb-object clause-nucleus bond, bare-governor indivisibility, fragmented atomic thought) catch cases where naïve application of split-triggers would fragment a unit that should stay whole.
-- **Diagnostic.** When the generative and subtractive forces leave a candidate boundary genuinely ambiguous, a single-image / camera-angle check is the tiebreaker.
+## Source of the existing divisions
 
-The methodology is operated as what it is: a consistently-applied editorial practice grounded in target-language syntax, tested against the corpus, and refined by validator sweeps. It is not derived from a cognitive theory; no such claim is asserted (`framework.md §0.3`). External editorial overlays — NA28 paragraph structure, ancient codex colometric arrangements (Bezae, Claromontanus), Jerome's Vulgate cola — are preserved as textual evidence and consulted as historical pedigree (the per-cola format is not a new idea), but carry no authority in editorial decisions (`framework.md §0.4`). Modern colometric scholarship (Marschall 2024; Lee & Scott 2009; Nasselqvist 2015) is engaged as scholarly contemporary, not as method-derivation.
-
-The pipeline uses **Macula Greek syntax trees** (Clear Bible, CC-BY-4.0) as the constituent-tree primitive and **MorphGNT** morphological tagging for pattern classification, with a UD-query validator suite implementing each canon rule and a pre-commit baseline check.
+The existing edition used **Macula Greek syntax trees** (Clear Bible, CC-BY-4.0) as the constituent-tree primitive and **MorphGNT** morphological tagging for pattern classification, with a UD-query validator suite implementing each canon rule and a pre-commit baseline check.
 
 ## Structural English Gloss
 
@@ -83,4 +86,5 @@ The methodology and Python apparatus that produced this edition live in [atu-met
 
 ## Contributing
 
-Issues and suggestions are welcome via GitHub Issues. Colometric corrections should reference the specific verse and proposed line-break change with grammatical rationale.
+When reporting a problem, identify the edition, reference and view. Check
+the supplied text and divisions before proposing a display change.
